@@ -6,29 +6,29 @@
 ### Sprint 1.1: Foundation
 - [x] Project setup and structure
 - [x] CLAUDE.md and documentation
-- [ ] Basic HTML layouts (setup, presenter, controller)
-- [ ] CSS styling framework
-- [ ] Core JavaScript modules structure
+- [x] Basic HTML layouts (setup, presenter, controller)
+- [x] CSS styling framework
+- [x] Core JavaScript modules structure
 
 ### Sprint 1.2: Game Logic
-- [ ] GameState management class
-- [ ] WindowManager for communication
-- [ ] LocalStorage persistence
-- [ ] Question/answer data model
-- [ ] Score calculation system
+- [x] GameState management class
+- [x] WindowManager for communication
+- [x] LocalStorage persistence
+- [x] Question/answer data model
+- [x] Score calculation system
 
 ### Sprint 1.3: User Interface
-- [ ] Setup screen functionality
-- [ ] Game board generation
-- [ ] Question modal system
-- [ ] Controller panel controls
-- [ ] Team scoreboard
+- [x] Setup screen functionality
+- [x] Game board generation
+- [x] Question modal system
+- [x] Controller panel controls
+- [x] Team scoreboard
 
 ### Sprint 1.4: Integration
-- [ ] Window synchronization
-- [ ] Complete game flow
-- [ ] Sample question data
-- [ ] JSON loader
+- [x] Window synchronization
+- [x] Complete game flow
+- [x] Sample question data
+- [x] JSON loader
 - [ ] Basic testing
 
 **Deliverable**: Working game with all core features

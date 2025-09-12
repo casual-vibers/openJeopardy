@@ -131,6 +131,9 @@ class PresenterManager {
                 
                 tile.addEventListener('click', () => {
                     if (!question.used) {
+                        // Show question directly when clicked on presenter
+                        this.showQuestion(col, row);
+                        // Also notify controller
                         this.windowManager.sendMessage('QUESTION_SELECTED', {
                             categoryIndex: col,
                             questionIndex: row

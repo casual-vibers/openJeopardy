@@ -1,0 +1,154 @@
+# OpenJeopardy 🎮
+
+An open-source, portable Jeopardy game with dual-window system, customizable themes, and JSON-based questions. Perfect for classrooms, events, and game nights!
+
+## Features
+
+### Core Features
+- **Dual-Window System**: Separate controller and presenter views for professional game management
+- **Team Management**: Support for up to 10 teams with real-time score tracking
+- **Dynamic Grid**: Configurable board size (3-8 categories, 3-6 questions per category)
+- **JSON Questions**: Easy question management via structured JSON files
+- **Theme System**: 6 built-in themes plus support for custom JSON themes
+- **Offline-First**: No internet required - runs entirely in your browser
+- **Daily Doubles**: Built-in support for special high-value questions
+
+### Themes
+- Classic Jeopardy (traditional blue and gold)
+- Dark Mode (reduced eye strain)
+- Light Mode (bright environments)
+- Muted Colors (easy viewing)
+- Retro TV (1980s game show vibes)
+- Neon Lights (vibrant colors)
+
+## Quick Start
+
+1. Clone the repository:
+```bash
+git clone https://github.com/casual-vibers/openJeopardy.git
+cd openJeopardy
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the game:
+```bash
+npm start
+```
+
+4. Open your browser to `http://localhost:8080`
+
+## How to Play
+
+1. **Setup Phase**:
+   - Add team names (up to 10 teams)
+   - Configure board size and base scores
+   - Load questions (use sample or upload JSON)
+   - Select a theme
+   - Optional: Upload custom background and sounds
+
+2. **Game Phase**:
+   - Click "Start Game" to open the controller
+   - Click "Open Presenter View" for the display screen
+   - Select questions from the board
+   - Award/deduct points using +/- buttons
+   - Reveal answers when ready
+
+## Question Format
+
+Questions use a simple JSON structure:
+
+```json
+{
+  "title": "Game Title",
+  "categories": [
+    {
+      "name": "Category Name",
+      "questions": [
+        {
+          "question": "This is the question",
+          "answer": "What is the answer?",
+          "dailyDouble": false
+        }
+      ]
+    }
+  ]
+}
+```
+
+## Custom Themes
+
+Create your own theme by providing a JSON file with color definitions:
+
+```json
+{
+  "name": "My Custom Theme",
+  "description": "Description of theme",
+  "colors": {
+    "primaryBlue": "#060CE9",
+    "darkBlue": "#030A5C",
+    "gold": "#FFD700",
+    "white": "#FFFFFF",
+    "black": "#000000",
+    "gray": "#808080",
+    "lightGray": "#E0E0E0",
+    "success": "#4CAF50",
+    "danger": "#F44336",
+    "shadow": "rgba(0, 0, 0, 0.3)",
+    "embossLight": "rgba(255, 255, 255, 0.5)",
+    "embossDark": "rgba(0, 0, 0, 0.5)",
+    "backgroundGradientStart": "rgba(3, 10, 92, 0.9)",
+    "backgroundGradientEnd": "rgba(6, 12, 233, 0.9)"
+  }
+}
+```
+
+## Browser Support
+
+- Chrome 80+
+- Firefox 75+
+- Safari 13+
+- Edge 80+
+
+## Technologies
+
+- Vanilla JavaScript (ES6+)
+- HTML5 & CSS3
+- LocalStorage for state persistence
+- Window.postMessage for dual-window communication
+
+## Development
+
+### Project Structure
+```
+openJeopardy/
+├── index.html           # Setup page
+├── presenter.html       # Game board display
+├── controller.html      # Host control panel
+├── src/
+│   ├── js/
+│   │   ├── core/       # Core modules
+│   │   ├── setup.js    # Setup logic
+│   │   ├── presenter.js # Presenter logic
+│   │   └── controller.js # Controller logic
+│   └── css/            # Stylesheets
+├── data/               # Question and theme data
+└── assets/            # Images and sounds
+```
+
+### Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+MIT License - feel free to use this for any purpose!
+
+## Credits
+
+Built with ❤️ for educators, event hosts, and trivia enthusiasts everywhere.
+
+**Powered by OpenJeopardy**
