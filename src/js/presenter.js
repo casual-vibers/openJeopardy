@@ -261,6 +261,8 @@ class PresenterManager {
         if (background) {
             const container = document.querySelector('.game-container');
             container.style.backgroundImage = `url(${background})`;
+            // Add class to indicate background is present
+            document.body.classList.add('has-background');
         }
         
         // Load custom sounds

@@ -277,6 +277,13 @@ section h2 {
     animation: pulse 1s infinite;
 }
 
+.mini-question.daily-double {
+    background: linear-gradient(135deg, var(--gold), #FFB347);
+    color: var(--dark-blue);
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
+}
+
 .control-buttons {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
