@@ -129,13 +129,17 @@ section h2 {
 }
 
 #current-answer {
-    color: var(--white);
-    font-size: 18px;
+    color: var(--gold);
+    font-size: 20px;
     font-weight: bold;
     line-height: 1.4;
-    min-height: 30px;
+    min-height: 40px;
     word-wrap: break-word;
     overflow-wrap: break-word;
+    padding: 5px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 4px;
+    margin-top: 5px;
 }
 
 .question-controls {

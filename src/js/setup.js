@@ -80,6 +80,22 @@ class SetupManager {
             this.loadCustomAsset('incorrectSound', e.target.files[0]);
         });
         
+        // Winner sound
+        const winnerSound = document.getElementById('winner-sound');
+        if (winnerSound) {
+            winnerSound.addEventListener('change', (e) => {
+                this.loadCustomAsset('winnerSound', e.target.files[0]);
+            });
+        }
+        
+        // Daily Double sound
+        const dailyDoubleSound = document.getElementById('daily-double-sound');
+        if (dailyDoubleSound) {
+            dailyDoubleSound.addEventListener('change', (e) => {
+                this.loadCustomAsset('dailyDoubleSound', e.target.files[0]);
+            });
+        }
+        
         // Start game
         document.getElementById('start-game').addEventListener('click', () => {
             this.startGame();
@@ -216,6 +232,14 @@ class SetupManager {
             } else if (type === 'incorrectSound') {
                 this.gameState.updateConfig({ 
                     sounds: { ...this.gameState.state.config.sounds, incorrect: data.data }
+                });
+            } else if (type === 'winnerSound') {
+                this.gameState.updateConfig({ 
+                    sounds: { ...this.gameState.state.config.sounds, winner: data.data }
+                });
+            } else if (type === 'dailyDoubleSound') {
+                this.gameState.updateConfig({ 
+                    sounds: { ...this.gameState.state.config.sounds, dailyDouble: data.data }
                 });
             }
             
