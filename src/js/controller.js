@@ -193,13 +193,17 @@ class ControllerManager {
                     tile.classList.add('used');
                 }
                 
+                if (question.dailyDouble) {
+                    tile.classList.add('daily-double');
+                }
+                
                 if (this.currentQuestion && 
                     this.currentQuestion.categoryIndex === col && 
                     this.currentQuestion.questionIndex === row) {
                     tile.classList.add('current');
                 }
                 
-                tile.textContent = question.value;
+                tile.textContent = question.dailyDouble && !question.used ? 'DD' : question.value;
                 tile.dataset.category = col;
                 tile.dataset.question = row;
                 
@@ -223,7 +227,8 @@ class ControllerManager {
             // Update UI
             document.getElementById('current-category').textContent = 
                 this.gameState.state.board.categories[categoryIndex];
-            document.getElementById('current-value').textContent = question.value;
+            document.getElementById('current-value').textContent = 
+                question.dailyDouble ? 'DAILY DOUBLE!' : question.value;
             document.getElementById('current-question').textContent = question.question;
             document.getElementById('current-answer').textContent = question.answer;
             
