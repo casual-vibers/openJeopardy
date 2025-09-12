@@ -2,6 +2,8 @@
 
 An open-source, portable Jeopardy game with dual-window system, customizable themes, and JSON-based questions. Perfect for classrooms, events, and game nights!
 
+🎯 **[Play Online](https://casual-vibers.github.io/openJeopardy)** - No installation required!
+
 ## Features
 
 ### Core Features
@@ -15,6 +17,16 @@ An open-source, portable Jeopardy game with dual-window system, customizable the
 - **Friendly Mode**: Optional no-negative-scores mode for casual play
 - **Visual Feedback**: Confetti for correct answers, clear indicators for wrong answers
 
+### Enhanced Features (Phase 2)
+- **Custom Assets**: Upload background images, sound effects for complete customization
+- **Audio System**: Built-in sound effects with Web Audio API (no files needed)
+- **Keyboard Shortcuts**: Full keyboard navigation (H for help menu)
+- **Fullscreen Mode**: Immersive gameplay (F11 or F key)
+- **Embossed Tiles**: Professional 3D-style game board with shadows and gradients
+- **Score Animations**: Visual feedback for score changes
+- **Winner Celebration**: Enhanced end-game celebration with effects
+- **Background Support**: Custom backgrounds with automatic tile transparency
+
 ### Themes
 - Classic Jeopardy (traditional blue and gold)
 - Dark Mode (reduced eye strain)
@@ -24,6 +36,11 @@ An open-source, portable Jeopardy game with dual-window system, customizable the
 - Neon Lights (vibrant colors)
 
 ## Quick Start
+
+### Option 1: Play Online (Easiest)
+Visit [https://casual-vibers.github.io/openJeopardy](https://casual-vibers.github.io/openJeopardy) - No installation needed!
+
+### Option 2: Run Locally
 
 1. Clone the repository:
 ```bash
@@ -58,6 +75,21 @@ npm start
    - Select questions from the board
    - Award/deduct points using +/- buttons
    - Reveal answers when ready
+
+## Keyboard Shortcuts
+
+Press **H** at any time to see the help menu, or use these shortcuts:
+
+- **Navigation**: Arrow keys or number keys (1-6 for categories, rows)
+- **Enter**: Select current question
+- **Space**: Show answer
+- **Escape**: Close question
+- **C**: Mark correct (+points)
+- **X**: Mark incorrect (-points)
+- **Tab**: Switch teams
+- **R**: Reset game
+- **F/F11**: Toggle fullscreen
+- **M**: Mute/unmute sounds
 
 ## Question Format
 
@@ -166,4 +198,4 @@ MIT License - feel free to use this for any purpose!
 
 Built with ❤️ for educators, event hosts, and trivia enthusiasts everywhere.
 
-**Powered by OpenJeopardy**
+**Powered by [OpenJeopardy](https://github.com/casual-vibers/openJeopardy)**
