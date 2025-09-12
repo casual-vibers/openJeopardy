@@ -1,0 +1,124 @@
+{
+  "themes": {
+    "classic": {
+      "name": "Classic Jeopardy",
+      "description": "The traditional blue and gold theme",
+      "colors": {
+        "primaryBlue": "#060CE9",
+        "darkBlue": "#030A5C", 
+        "gold": "#FFD700",
+        "white": "#FFFFFF",
+        "black": "#000000",
+        "gray": "#808080",
+        "lightGray": "#E0E0E0",
+        "success": "#4CAF50",
+        "danger": "#F44336",
+        "shadow": "rgba(0, 0, 0, 0.3)",
+        "embossLight": "rgba(255, 255, 255, 0.5)",
+        "embossDark": "rgba(0, 0, 0, 0.5)",
+        "backgroundGradientStart": "rgba(3, 10, 92, 0.9)",
+        "backgroundGradientEnd": "rgba(6, 12, 233, 0.9)"
+      }
+    },
+    "dark": {
+      "name": "Dark Mode",
+      "description": "Modern dark theme for reduced eye strain",
+      "colors": {
+        "primaryBlue": "#1a1a2e",
+        "darkBlue": "#0f0f1e",
+        "gold": "#FFC107",
+        "white": "#E0E0E0",
+        "black": "#000000",
+        "gray": "#666666",
+        "lightGray": "#333333",
+        "success": "#66BB6A",
+        "danger": "#EF5350",
+        "shadow": "rgba(0, 0, 0, 0.5)",
+        "embossLight": "rgba(255, 255, 255, 0.2)",
+        "embossDark": "rgba(0, 0, 0, 0.7)",
+        "backgroundGradientStart": "rgba(15, 15, 30, 0.95)",
+        "backgroundGradientEnd": "rgba(26, 26, 46, 0.95)"
+      }
+    },
+    "light": {
+      "name": "Light Mode",
+      "description": "Bright and clean theme",
+      "colors": {
+        "primaryBlue": "#2196F3",
+        "darkBlue": "#1976D2",
+        "gold": "#FF9800",
+        "white": "#FFFFFF",
+        "black": "#212121",
+        "gray": "#9E9E9E",
+        "lightGray": "#F5F5F5",
+        "success": "#4CAF50",
+        "danger": "#F44336",
+        "shadow": "rgba(0, 0, 0, 0.15)",
+        "embossLight": "rgba(255, 255, 255, 0.8)",
+        "embossDark": "rgba(0, 0, 0, 0.2)",
+        "backgroundGradientStart": "rgba(240, 240, 240, 0.95)",
+        "backgroundGradientEnd": "rgba(255, 255, 255, 0.95)"
+      }
+    },
+    "muted": {
+      "name": "Muted Colors",
+      "description": "Soft, easy on the eyes theme",
+      "colors": {
+        "primaryBlue": "#5C6BC0",
+        "darkBlue": "#3F51B5",
+        "gold": "#FFA726",
+        "white": "#FAFAFA",
+        "black": "#424242",
+        "gray": "#9E9E9E",
+        "lightGray": "#E0E0E0",
+        "success": "#81C784",
+        "danger": "#E57373",
+        "shadow": "rgba(0, 0, 0, 0.2)",
+        "embossLight": "rgba(255, 255, 255, 0.4)",
+        "embossDark": "rgba(0, 0, 0, 0.3)",
+        "backgroundGradientStart": "rgba(92, 107, 192, 0.9)",
+        "backgroundGradientEnd": "rgba(63, 81, 181, 0.9)"
+      }
+    },
+    "retro": {
+      "name": "Retro TV",
+      "description": "1980s game show vibes",
+      "colors": {
+        "primaryBlue": "#4B0082",
+        "darkBlue": "#2E0854",
+        "gold": "#FFD700",
+        "white": "#F0E68C",
+        "black": "#1C1C1C",
+        "gray": "#696969",
+        "lightGray": "#D3D3D3",
+        "success": "#32CD32",
+        "danger": "#DC143C",
+        "shadow": "rgba(0, 0, 0, 0.4)",
+        "embossLight": "rgba(255, 215, 0, 0.6)",
+        "embossDark": "rgba(0, 0, 0, 0.6)",
+        "backgroundGradientStart": "rgba(75, 0, 130, 0.9)",
+        "backgroundGradientEnd": "rgba(46, 8, 84, 0.9)"
+      }
+    },
+    "neon": {
+      "name": "Neon Lights",
+      "description": "Vibrant neon-inspired theme",
+      "colors": {
+        "primaryBlue": "#0D47A1",
+        "darkBlue": "#002171",
+        "gold": "#00FF00",
+        "white": "#FFFFFF",
+        "black": "#000000",
+        "gray": "#757575",
+        "lightGray": "#BDBDBD",
+        "success": "#00E676",
+        "danger": "#FF1744",
+        "shadow": "rgba(0, 255, 0, 0.3)",
+        "embossLight": "rgba(0, 255, 0, 0.5)",
+        "embossDark": "rgba(0, 0, 0, 0.8)",
+        "backgroundGradientStart": "rgba(13, 71, 161, 0.9)",
+        "backgroundGradientEnd": "rgba(0, 33, 113, 0.9)"
+      }
+    }
+  }
+}
