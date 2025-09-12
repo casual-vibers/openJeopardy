@@ -29,12 +29,29 @@ class PresenterManager {
         }
         
         this.setupWindowCommunication();
+        this.setupModalEvents();
         this.renderBoard();
         this.renderScoreboard();
         this.loadCustomAssets();
         
         // Connect to controller
         this.windowManager.connectToController();
+    }
+
+    setupModalEvents() {
+        const closeBtn = document.getElementById('close-modal');
+        if (closeBtn) {
+            closeBtn.addEventListener('click', () => {
+                this.closeQuestion();
+            });
+        }
+        
+        // Also close on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && this.currentModal === 'question') {
+                this.closeQuestion();
+            }
+        });
     }
 
     setupWindowCommunication() {
@@ -71,6 +88,13 @@ class PresenterManager {
             this.gameState.updateTeamScore(teamId, points);
             this.renderScoreboard();
             this.gameState.saveToStorage();
+            
+            // Show visual feedback
+            if (points > 0) {
+                this.showFeedback('correct');
+            } else {
+                this.showFeedback('incorrect');
+            }
         });
         
         this.windowManager.on('PLAY_SOUND', ({ soundType }) => {
@@ -308,8 +332,43 @@ class PresenterManager {
         }
     }
 
+    showFeedback(type) {
+        const overlay = document.getElementById('feedback-overlay');
+        const content = document.getElementById('feedback-content');
+        
+        if (type === 'correct') {
+            content.innerHTML = '✅';
+            this.createConfetti();
+        } else {
+            content.innerHTML = '❌';
+        }
+        
+        overlay.style.display = 'flex';
+        
+        setTimeout(() => {
+            overlay.style.display = 'none';
+        }, 1500);
+    }
+
+    createConfetti() {
+        const colors = ['#FFD700', '#FF69B4', '#00CED1', '#98FB98', '#DDA0DD'];
+        for (let i = 0; i < 50; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 3000);
+            }, i * 30);
+        }
+    }
+
     celebrate() {
         // Simple celebration animation
+        this.createConfetti();
         document.body.style.animation = 'pulse 0.5s 5';
         setTimeout(() => {
             document.body.style.animation = '';

@@ -112,13 +112,27 @@ section h2 {
     border-radius: 4px;
 }
 
-#current-answer {
-    color: var(--gold);
-    font-size: 22px;
-    font-weight: bold;
+.answer-section {
+    margin-top: 15px;
     padding: 15px;
-    background: rgba(0, 0, 0, 0.3);
+    background: rgba(0, 0, 0, 0.5);
     border-radius: 4px;
+    border: 1px solid var(--gold);
+}
+
+.answer-section label {
+    color: var(--gold);
+    font-size: 14px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 8px;
+}
+
+#current-answer {
+    color: var(--white);
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1.4;
 }
 
 .question-controls {

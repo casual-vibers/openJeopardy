@@ -235,9 +235,14 @@ class ControllerManager {
     showAnswer() {
         this.windowManager.showAnswer();
         
-        // Show answer in controller
-        const answerDiv = document.getElementById('current-answer');
-        answerDiv.style.display = 'block';
+        // Answer is already visible in controller, just highlight it
+        const answerSection = document.querySelector('.answer-section');
+        if (answerSection) {
+            answerSection.style.background = 'rgba(255, 215, 0, 0.1)';
+            setTimeout(() => {
+                answerSection.style.background = 'rgba(0, 0, 0, 0.5)';
+            }, 1000);
+        }
     }
 
     closeQuestion() {
