@@ -122,6 +122,14 @@ class PresenterManager {
         const board = document.getElementById('game-board');
         board.innerHTML = '';
         
+        // Update game title if available
+        if (this.gameState.state.config.gameTitle) {
+            const titleElement = document.getElementById('game-title');
+            if (titleElement) {
+                titleElement.textContent = this.gameState.state.config.gameTitle;
+            }
+        }
+        
         const { categories, questions } = this.gameState.state.board;
         const numCategories = categories.length;
         const numQuestions = questions[0]?.length || 0;

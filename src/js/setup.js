@@ -320,7 +320,8 @@ class SetupManager {
             questionsPerCategory: this.questionData.categories[0].questions.length,
             theme: this.themeManager.getCurrentThemeName(),
             enableDailyDouble: enableDailyDouble,
-            friendlyMode: friendlyMode
+            friendlyMode: friendlyMode,
+            gameTitle: this.questionData.title || 'OpenJeopardy'
         });
         
         // Add teams to game state
