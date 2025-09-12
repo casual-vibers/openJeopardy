@@ -39,3 +39,7 @@ data/user/
 
 # OS files
 Thumbs.db
+
+CLAUDE.md
+.rules/ 
+.context/
