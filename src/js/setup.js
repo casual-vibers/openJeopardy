@@ -166,7 +166,7 @@ class SetupManager {
 
     async loadSampleQuestions() {
         try {
-            const response = await fetch('/data/sample-questions.json');
+            const response = await fetch('data/sample-questions.json');
             const data = await response.json();
             
             if (this.validateQuestionData(data)) {
