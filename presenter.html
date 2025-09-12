@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenJeopardy - Game Board</title>
+    <link rel="stylesheet" href="src/css/presenter.css">
+    <link rel="stylesheet" href="src/css/common.css">
+</head>
+<body>
+    <div class="game-container">
+        <header class="game-header">
+            <h1 class="game-title">OpenJeopardy</h1>
+        </header>
+
+        <main class="game-board" id="game-board">
+            <!-- Categories will be dynamically generated -->
+        </main>
+
+        <div class="scoreboard" id="scoreboard">
+            <!-- Team scores will be dynamically generated -->
+        </div>
+
+        <div class="question-modal" id="question-modal" style="display: none;">
+            <div class="question-content">
+                <div class="question-text" id="question-text"></div>
+                <div class="question-answer" id="question-answer" style="display: none;"></div>
+            </div>
+        </div>
+
+        <div class="daily-double-modal" id="daily-double-modal" style="display: none;">
+            <div class="daily-double-content">
+                <h2>DAILY DOUBLE!</h2>
+            </div>
+        </div>
+
+        <footer class="game-footer">
+            <p>Powered by OpenJeopardy</p>
+        </footer>
+    </div>
+
+    <audio id="sound-correct" preload="auto"></audio>
+    <audio id="sound-incorrect" preload="auto"></audio>
+    <audio id="sound-daily-double" preload="auto"></audio>
+    <audio id="sound-theme" preload="auto"></audio>
+
+    <script type="module" src="src/js/presenter.js"></script>
+</body>
+</html>

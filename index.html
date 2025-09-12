@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenJeopardy - Setup</title>
+    <link rel="stylesheet" href="src/css/setup.css">
+    <link rel="stylesheet" href="src/css/common.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>OpenJeopardy</h1>
+            <p class="subtitle">Game Setup</p>
+        </header>
+
+        <main>
+            <section class="setup-section">
+                <h2>Teams</h2>
+                <div id="teams-container">
+                    <div class="team-input">
+                        <input type="text" class="team-name" placeholder="Team 1 Name" data-team-id="1">
+                        <button class="remove-team" style="display: none;">Remove</button>
+                    </div>
+                </div>
+                <button id="add-team" class="btn-secondary">Add Team</button>
+            </section>
+
+            <section class="setup-section">
+                <h2>Game Board</h2>
+                <div class="grid-config">
+                    <div class="config-item">
+                        <label for="categories">Categories:</label>
+                        <input type="number" id="categories" min="3" max="8" value="6">
+                    </div>
+                    <div class="config-item">
+                        <label for="questions">Questions per Category:</label>
+                        <input type="number" id="questions" min="3" max="6" value="5">
+                    </div>
+                    <div class="config-item">
+                        <label for="base-score">Base Score:</label>
+                        <input type="number" id="base-score" min="100" max="1000" step="100" value="200">
+                    </div>
+                </div>
+            </section>
+
+            <section class="setup-section">
+                <h2>Question Data</h2>
+                <div class="file-upload">
+                    <input type="file" id="questions-file" accept=".json">
+                    <label for="questions-file" class="btn-secondary">Load Questions JSON</label>
+                    <span id="file-status">No file selected</span>
+                </div>
+                <div class="sample-data">
+                    <button id="use-sample" class="btn-tertiary">Use Sample Questions</button>
+                </div>
+            </section>
+
+            <section class="setup-section">
+                <h2>Customization (Optional)</h2>
+                <div class="customization">
+                    <div class="custom-item">
+                        <label>Background Image:</label>
+                        <input type="file" id="background-image" accept="image/*">
+                    </div>
+                    <div class="custom-item">
+                        <label>Correct Sound:</label>
+                        <input type="file" id="correct-sound" accept="audio/*">
+                    </div>
+                    <div class="custom-item">
+                        <label>Incorrect Sound:</label>
+                        <input type="file" id="incorrect-sound" accept="audio/*">
+                    </div>
+                </div>
+            </section>
+
+            <div class="action-buttons">
+                <button id="start-game" class="btn-primary">Start Game</button>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenJeopardy</p>
+        </footer>
+    </div>
+
+    <script type="module" src="src/js/setup.js"></script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenJeopardy - Controller</title>
+    <link rel="stylesheet" href="src/css/controller.css">
+    <link rel="stylesheet" href="src/css/common.css">
+</head>
+<body>
+    <div class="controller-container">
+        <header>
+            <h1>Game Controller</h1>
+            <div class="status-bar">
+                <span id="presenter-status" class="status">Presenter: <span class="status-indicator">Disconnected</span></span>
+                <button id="open-presenter" class="btn-secondary">Open Presenter View</button>
+            </div>
+        </header>
+
+        <main>
+            <section class="current-question">
+                <h2>Current Question</h2>
+                <div class="question-info">
+                    <div class="question-category" id="current-category">-</div>
+                    <div class="question-value" id="current-value">-</div>
+                    <div class="question-text" id="current-question">Select a question from the board</div>
+                    <div class="question-answer" id="current-answer">-</div>
+                </div>
+                <div class="question-controls">
+                    <button id="show-answer" class="btn-primary" disabled>Reveal Answer</button>
+                    <button id="close-question" class="btn-secondary" disabled>Close Question</button>
+                </div>
+            </section>
+
+            <section class="team-controls">
+                <h2>Teams</h2>
+                <div id="team-list" class="team-list">
+                    <!-- Teams will be dynamically generated -->
+                </div>
+            </section>
+
+            <section class="board-overview">
+                <h2>Board Overview</h2>
+                <div id="board-grid" class="board-grid-mini">
+                    <!-- Mini board will be dynamically generated -->
+                </div>
+            </section>
+
+            <section class="game-controls">
+                <h2>Game Controls</h2>
+                <div class="control-buttons">
+                    <button id="play-theme" class="btn-tertiary">Play Theme Music</button>
+                    <button id="reset-game" class="btn-danger">Reset Game</button>
+                    <button id="end-game" class="btn-danger">End Game</button>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Powered by OpenJeopardy</p>
+        </footer>
+    </div>
+
+    <script type="module" src="src/js/controller.js"></script>
+</body>
+</html>
