@@ -91,11 +91,13 @@ class PresenterManager {
             this.renderScoreboard();
             this.gameState.saveToStorage();
             
-            // Show visual feedback
+            // Show visual and audio feedback
             if (points > 0) {
                 this.showFeedback('correct');
+                this.audioManager.playCorrect();
             } else {
                 this.showFeedback('incorrect');
+                this.audioManager.playIncorrect();
             }
         });
         
@@ -240,7 +242,7 @@ class PresenterManager {
         const modal = document.getElementById('daily-double-modal');
         modal.style.display = 'flex';
         
-        this.playSound('dailyDouble');
+        this.audioManager.playDailyDouble();
         
         setTimeout(() => {
             modal.style.display = 'none';
@@ -249,53 +251,8 @@ class PresenterManager {
     }
 
     playSound(soundType) {
-        let audioElement;
-        
-        switch(soundType) {
-            case 'correct':
-                audioElement = document.getElementById('sound-correct');
-                break;
-            case 'incorrect':
-                audioElement = document.getElementById('sound-incorrect');
-                break;
-            case 'dailyDouble':
-                audioElement = document.getElementById('sound-daily-double');
-                break;
-            case 'theme':
-                audioElement = document.getElementById('sound-theme');
-                break;
-        }
-        
-        if (audioElement) {
-            // Check if custom sound is loaded
-            if (!audioElement.src) {
-                const customSound = this.gameState.state.config.sounds[soundType];
-                if (customSound) {
-                    audioElement.src = customSound;
-                } else {
-                    // Use default sound if available
-                    this.loadDefaultSound(soundType, audioElement);
-                }
-            }
-            
-            audioElement.play().catch(e => {
-                console.log('Could not play sound:', e);
-            });
-        }
-    }
-
-    loadDefaultSound(soundType, audioElement) {
-        // Default sound URLs (you would replace these with actual sound files)
-        const defaultSounds = {
-            correct: 'assets/sounds/correct.mp3',
-            incorrect: 'assets/sounds/incorrect.mp3',
-            dailyDouble: 'assets/sounds/daily-double.mp3',
-            theme: 'assets/sounds/theme.mp3'
-        };
-        
-        if (defaultSounds[soundType]) {
-            audioElement.src = defaultSounds[soundType];
-        }
+        // Use the AudioManager to play sounds
+        this.audioManager.play(soundType);
     }
 
     loadCustomAssets() {
@@ -321,13 +278,27 @@ class PresenterManager {
     endGame() {
         const winner = this.gameState.getWinner();
         if (winner) {
+            // Play winner sound
+            this.audioManager.playWinner();
+            
+            // Show winner modal with enhanced styling
             const modal = document.getElementById('question-modal');
+            const valueText = document.getElementById('modal-value');
             const questionText = document.getElementById('question-text');
             const answerText = document.getElementById('question-answer');
             
-            questionText.textContent = 'Game Over!';
-            answerText.textContent = `Winner: ${winner.name} with $${winner.score}!`;
+            valueText.textContent = 'GAME OVER!';
+            valueText.style.fontSize = '60px';
+            valueText.style.color = '#FFD700';
+            
+            questionText.textContent = 'WINNER!';
+            questionText.style.fontSize = '72px';
+            questionText.style.color = '#FFFFFF';
+            
+            answerText.textContent = `${winner.name} with $${winner.score}!`;
             answerText.style.display = 'block';
+            answerText.style.fontSize = '64px';
+            answerText.style.color = '#FFD700';
             
             modal.style.display = 'flex';
             
@@ -371,12 +342,59 @@ class PresenterManager {
     }
 
     celebrate() {
-        // Simple celebration animation
-        this.createConfetti();
-        document.body.style.animation = 'pulse 0.5s 5';
+        // Enhanced celebration with multiple effects
+        const confettiCount = 200;
+        const colors = ['#FFD700', '#FFB347', '#FF6B6B', '#4ECDC4', '#45B7D1', '#96CEB4', '#FFEAA7', '#FD79A8'];
+        
+        // Create massive confetti burst
+        for (let i = 0; i < confettiCount; i++) {
+            setTimeout(() => {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.width = (Math.random() * 15 + 5) + 'px';
+                confetti.style.height = (Math.random() * 15 + 5) + 'px';
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 6000);
+            }, Math.random() * 3000);
+        }
+        
+        // Add pulsing animation to the board
+        document.body.style.animation = 'pulse 0.5s 10';
         setTimeout(() => {
             document.body.style.animation = '';
-        }, 2500);
+        }, 5000);
+        
+        // Create sparkle effects
+        this.createSparkles();
+    }
+    
+    createSparkles() {
+        const sparkleCount = 30;
+        
+        for (let i = 0; i < sparkleCount; i++) {
+            setTimeout(() => {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.width = '4px';
+                sparkle.style.height = '4px';
+                sparkle.style.backgroundColor = '#FFD700';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.boxShadow = '0 0 10px 5px rgba(255, 215, 0, 0.8)';
+                sparkle.style.animation = 'twinkle 1s ease-out forwards';
+                sparkle.style.zIndex = '10000';
+                document.body.appendChild(sparkle);
+                
+                setTimeout(() => sparkle.remove(), 1000);
+            }, i * 100);
+        }
     }
 
     resetGame() {
