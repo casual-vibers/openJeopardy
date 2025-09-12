@@ -129,6 +129,7 @@ section h2 {
 }
 
 #current-answer {
+    display: block !important;
     color: var(--gold);
     font-size: 20px;
     font-weight: bold;
@@ -136,10 +137,11 @@ section h2 {
     min-height: 40px;
     word-wrap: break-word;
     overflow-wrap: break-word;
-    padding: 5px;
-    background: rgba(255, 215, 0, 0.1);
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.15);
     border-radius: 4px;
     margin-top: 5px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
 }
 
 .question-controls {

@@ -52,7 +52,7 @@
 }
 
 .category-header {
-    background: linear-gradient(145deg, var(--primary-blue), var(--dark-blue));
+    background: linear-gradient(145deg, rgba(6, 12, 233, 0.9), rgba(3, 10, 92, 0.9));
     color: var(--white);
     padding: 15px;
     text-align: center;
@@ -71,10 +71,11 @@
     min-height: 80px;
     letter-spacing: 1px;
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(2px);
 }
 
 .question-tile {
-    background: linear-gradient(145deg, var(--primary-blue), var(--dark-blue));
+    background: linear-gradient(145deg, rgba(6, 12, 233, 0.85), rgba(3, 10, 92, 0.85));
     color: var(--gold);
     border: 3px solid var(--gold);
     border-radius: 8px;
@@ -95,6 +96,7 @@
     overflow: hidden;
     transform: translateZ(0);
     backface-visibility: hidden;
+    backdrop-filter: blur(2px);
 }
 
 .question-tile::before {
