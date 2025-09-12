@@ -1,12 +1,14 @@
 import { GameState } from './core/GameState.js';
 import { Storage } from './core/Storage.js';
 import { WindowManager } from './core/WindowManager.js';
+import { ThemeManager } from './core/ThemeManager.js';
 
 class SetupManager {
     constructor() {
         this.gameState = new GameState();
         this.storage = new Storage();
         this.windowManager = new WindowManager('controller');
+        this.themeManager = new ThemeManager();
         this.teams = [];
         this.questionData = null;
         this.customAssets = {};
@@ -44,6 +46,25 @@ class SetupManager {
         
         document.getElementById('use-sample').addEventListener('click', () => {
             this.loadSampleQuestions();
+        });
+        
+        // Theme selector
+        document.getElementById('theme-selector').addEventListener('change', async (e) => {
+            await this.themeManager.init();
+            this.themeManager.applyTheme(e.target.value);
+        });
+        
+        // Custom theme loader
+        document.getElementById('custom-theme').addEventListener('change', async (e) => {
+            if (e.target.files[0]) {
+                const addedThemes = await this.themeManager.loadThemeFromFile(e.target.files[0]);
+                if (addedThemes.length > 0) {
+                    // Apply the first loaded theme
+                    this.themeManager.applyTheme(addedThemes[0]);
+                    // Update the selector if needed
+                    this.updateThemeSelector();
+                }
+            }
         });
         
         // Customization
@@ -234,6 +255,23 @@ class SetupManager {
         return teams;
     }
 
+    updateThemeSelector() {
+        const selector = document.getElementById('theme-selector');
+        const allThemes = this.themeManager.getAllThemes();
+        
+        // Clear and rebuild options
+        selector.innerHTML = '';
+        Object.entries(allThemes).forEach(([key, theme]) => {
+            const option = document.createElement('option');
+            option.value = key;
+            option.textContent = theme.name;
+            selector.appendChild(option);
+        });
+        
+        // Set current theme as selected
+        selector.value = this.themeManager.getCurrentThemeName();
+    }
+
     startGame() {
         // Validate teams
         const teamNames = this.collectTeams();
@@ -251,7 +289,8 @@ class SetupManager {
         // Update configuration based on loaded questions
         this.gameState.updateConfig({
             categories: this.questionData.categories.length,
-            questionsPerCategory: this.questionData.categories[0].questions.length
+            questionsPerCategory: this.questionData.categories[0].questions.length,
+            theme: this.themeManager.getCurrentThemeName()
         });
         
         // Add teams to game state

@@ -1,25 +1,33 @@
 import { GameState } from './core/GameState.js';
 import { WindowManager } from './core/WindowManager.js';
 import { Storage } from './core/Storage.js';
+import { ThemeManager } from './core/ThemeManager.js';
 
 class ControllerManager {
     constructor() {
         this.gameState = new GameState();
         this.windowManager = new WindowManager('controller');
         this.storage = new Storage();
+        this.themeManager = new ThemeManager();
         this.presenterWindow = null;
         this.currentQuestion = null;
         
         this.init();
     }
 
-    init() {
+    async init() {
         // Load game state from storage
         if (!this.gameState.loadFromStorage()) {
             console.error('No game state found');
             alert('No game found. Redirecting to setup...');
             window.location.href = 'index.html';
             return;
+        }
+        
+        // Apply saved theme
+        await this.themeManager.init();
+        if (this.gameState.state.config.theme) {
+            this.themeManager.applyTheme(this.gameState.state.config.theme);
         }
         
         this.setupEventListeners();

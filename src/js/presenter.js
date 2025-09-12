@@ -1,23 +1,31 @@
 import { GameState } from './core/GameState.js';
 import { WindowManager } from './core/WindowManager.js';
 import { Storage } from './core/Storage.js';
+import { ThemeManager } from './core/ThemeManager.js';
 
 class PresenterManager {
     constructor() {
         this.gameState = new GameState();
         this.windowManager = new WindowManager('presenter');
         this.storage = new Storage();
+        this.themeManager = new ThemeManager();
         this.currentModal = null;
         
         this.init();
     }
 
-    init() {
+    async init() {
         // Load game state from storage
         if (!this.gameState.loadFromStorage()) {
             console.error('No game state found');
             this.showError('No game found. Please start from setup.');
             return;
+        }
+        
+        // Apply saved theme
+        await this.themeManager.init();
+        if (this.gameState.state.config.theme) {
+            this.themeManager.applyTheme(this.gameState.state.config.theme);
         }
         
         this.setupWindowCommunication();

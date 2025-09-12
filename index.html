@@ -60,6 +60,19 @@
                 <h2>Customization (Optional)</h2>
                 <div class="customization">
                     <div class="custom-item">
+                        <label>Theme:</label>
+                        <select id="theme-selector">
+                            <option value="classic">Classic Jeopardy</option>
+                            <option value="dark">Dark Mode</option>
+                            <option value="light">Light Mode</option>
+                            <option value="muted">Muted Colors</option>
+                            <option value="retro">Retro TV</option>
+                            <option value="neon">Neon Lights</option>
+                        </select>
+                        <input type="file" id="custom-theme" accept=".json" style="display: none;">
+                        <label for="custom-theme" class="btn-tertiary" style="margin-left: 10px;">Load Custom Theme</label>
+                    </div>
+                    <div class="custom-item">
                         <label>Background Image:</label>
                         <input type="file" id="background-image" accept="image/*">
                     </div>
