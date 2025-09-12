@@ -11,6 +11,8 @@
     --shadow: rgba(0, 0, 0, 0.3);
     --emboss-light: rgba(255, 255, 255, 0.5);
     --emboss-dark: rgba(0, 0, 0, 0.5);
+    --background-gradient-start: rgba(3, 10, 92, 0.9);
+    --background-gradient-end: rgba(6, 12, 233, 0.9);
 }
 
 * {
@@ -21,7 +23,7 @@
 
 body {
     font-family: 'Helvetica Neue', Arial, sans-serif;
-    background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+    background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
     color: var(--white);
     min-height: 100vh;
     overflow-x: hidden;
