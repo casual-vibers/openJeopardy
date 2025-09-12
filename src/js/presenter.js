@@ -261,6 +261,9 @@ class PresenterManager {
         if (background) {
             const container = document.querySelector('.game-container');
             container.style.backgroundImage = `url(${background})`;
+            container.style.backgroundSize = 'cover';
+            container.style.backgroundPosition = 'center';
+            container.style.backgroundRepeat = 'no-repeat';
             // Add class to indicate background is present
             document.body.classList.add('has-background');
         }
