@@ -2,6 +2,7 @@ import { GameState } from './core/GameState.js';
 import { WindowManager } from './core/WindowManager.js';
 import { Storage } from './core/Storage.js';
 import { ThemeManager } from './core/ThemeManager.js';
+import { KeyboardManager } from './core/KeyboardManager.js';
 
 class ControllerManager {
     constructor() {
@@ -9,8 +10,10 @@ class ControllerManager {
         this.windowManager = new WindowManager('controller');
         this.storage = new Storage();
         this.themeManager = new ThemeManager();
+        this.keyboardManager = new KeyboardManager();
         this.presenterWindow = null;
         this.currentQuestion = null;
+        this.currentTeamIndex = 0;
         
         this.init();
     }
@@ -35,6 +38,9 @@ class ControllerManager {
         this.renderTeams();
         this.renderBoardOverview();
         this.updateStatus('Disconnected');
+        
+        // Initialize keyboard manager with controller context
+        this.keyboardManager.init(this);
         
         // Subscribe to state changes
         this.gameState.subscribe((oldState, newState) => {
@@ -327,6 +333,65 @@ class ControllerManager {
         
         // Redirect to setup
         window.location.href = 'index.html';
+    }
+    
+    // Keyboard support methods
+    markCorrect() {
+        if (this.currentQuestion) {
+            const currentTeam = this.gameState.state.teams[this.currentTeamIndex];
+            if (currentTeam) {
+                const points = this.currentQuestion.value;
+                this.updateScore(currentTeam.id, points);
+                this.closeQuestion();
+            }
+        }
+    }
+    
+    markIncorrect() {
+        if (this.currentQuestion) {
+            const currentTeam = this.gameState.state.teams[this.currentTeamIndex];
+            if (currentTeam && !this.gameState.state.config.friendlyMode) {
+                const points = -this.currentQuestion.value;
+                this.updateScore(currentTeam.id, points);
+            }
+            this.nextTeam();
+        }
+    }
+    
+    nextTeam() {
+        const teams = this.gameState.state.teams;
+        if (teams.length > 0) {
+            this.currentTeamIndex = (this.currentTeamIndex + 1) % teams.length;
+            this.highlightCurrentTeam();
+        }
+    }
+    
+    previousTeam() {
+        const teams = this.gameState.state.teams;
+        if (teams.length > 0) {
+            this.currentTeamIndex = (this.currentTeamIndex - 1 + teams.length) % teams.length;
+            this.highlightCurrentTeam();
+        }
+    }
+    
+    highlightCurrentTeam() {
+        // Remove previous highlights
+        document.querySelectorAll('.team-card').forEach((card, index) => {
+            card.classList.toggle('current-team', index === this.currentTeamIndex);
+        });
+        
+        // Update presenter
+        const currentTeam = this.gameState.state.teams[this.currentTeamIndex];
+        if (currentTeam) {
+            this.windowManager.sendMessage('SET_CURRENT_TEAM', { teamId: currentTeam.id });
+        }
+    }
+    
+    adjustCurrentTeamScore(points) {
+        const currentTeam = this.gameState.state.teams[this.currentTeamIndex];
+        if (currentTeam) {
+            this.updateScore(currentTeam.id, points);
+        }
     }
 }
 
