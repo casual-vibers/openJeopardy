@@ -204,6 +204,30 @@ export class AudioManager {
     
     setVolume(volume) {
         this.volume = Math.max(0, Math.min(1, volume));
+        
+        // Store volume preference
+        if (typeof localStorage !== 'undefined') {
+            localStorage.setItem('gameVolume', this.volume);
+        }
+        
+        // Dispatch volume change event
+        const event = new CustomEvent('volumeChange', { 
+            detail: { volume: this.volume } 
+        });
+        document.dispatchEvent(event);
+    }
+    
+    getVolume() {
+        return this.volume;
+    }
+    
+    loadVolumePreference() {
+        if (typeof localStorage !== 'undefined') {
+            const savedVolume = localStorage.getItem('gameVolume');
+            if (savedVolume !== null) {
+                this.volume = parseFloat(savedVolume);
+            }
+        }
     }
     
     toggle() {
