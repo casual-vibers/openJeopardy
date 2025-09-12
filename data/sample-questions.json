@@ -1,0 +1,157 @@
+{
+  "title": "Sample Jeopardy Game",
+  "categories": [
+    {
+      "name": "World Geography",
+      "questions": [
+        {
+          "question": "This is the largest continent by land area",
+          "answer": "What is Asia?"
+        },
+        {
+          "question": "This river is the longest in the world",
+          "answer": "What is the Nile River?"
+        },
+        {
+          "question": "This country has the most time zones",
+          "answer": "What is France?"
+        },
+        {
+          "question": "This is the smallest country in the world",
+          "answer": "What is Vatican City?"
+        },
+        {
+          "question": "This mountain range contains Mount Everest",
+          "answer": "What are the Himalayas?"
+        }
+      ]
+    },
+    {
+      "name": "Science & Nature",
+      "questions": [
+        {
+          "question": "This is the chemical symbol for gold",
+          "answer": "What is Au?"
+        },
+        {
+          "question": "This planet is known as the Red Planet",
+          "answer": "What is Mars?"
+        },
+        {
+          "question": "This is the fastest land animal",
+          "answer": "What is the cheetah?"
+        },
+        {
+          "question": "This is the number of bones in an adult human body",
+          "answer": "What is 206?"
+        },
+        {
+          "question": "This scientist developed the theory of relativity",
+          "answer": "Who is Albert Einstein?",
+          "dailyDouble": true
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "questions": [
+        {
+          "question": "This year Christopher Columbus arrived in the Americas",
+          "answer": "What is 1492?"
+        },
+        {
+          "question": "This ancient wonder of the world still stands today",
+          "answer": "What are the Pyramids of Giza?"
+        },
+        {
+          "question": "This war was fought between the North and South in America",
+          "answer": "What is the Civil War?"
+        },
+        {
+          "question": "This empire was ruled by Julius Caesar",
+          "answer": "What is the Roman Empire?"
+        },
+        {
+          "question": "This year marked the end of World War II",
+          "answer": "What is 1945?"
+        }
+      ]
+    },
+    {
+      "name": "Literature",
+      "questions": [
+        {
+          "question": "This author wrote 'Romeo and Juliet'",
+          "answer": "Who is William Shakespeare?"
+        },
+        {
+          "question": "This is the first book in the Harry Potter series",
+          "answer": "What is Harry Potter and the Philosopher's Stone?"
+        },
+        {
+          "question": "This author wrote '1984'",
+          "answer": "Who is George Orwell?"
+        },
+        {
+          "question": "This epic poem by Homer tells of the Trojan War",
+          "answer": "What is the Iliad?"
+        },
+        {
+          "question": "This American author wrote 'The Great Gatsby'",
+          "answer": "Who is F. Scott Fitzgerald?"
+        }
+      ]
+    },
+    {
+      "name": "Pop Culture",
+      "questions": [
+        {
+          "question": "This social media platform was formerly known as Twitter",
+          "answer": "What is X?"
+        },
+        {
+          "question": "This movie won Best Picture at the 2024 Academy Awards",
+          "answer": "What is Oppenheimer?"
+        },
+        {
+          "question": "This artist painted the Mona Lisa",
+          "answer": "Who is Leonardo da Vinci?"
+        },
+        {
+          "question": "This is the highest-grossing film of all time",
+          "answer": "What is Avatar (2009)?"
+        },
+        {
+          "question": "This video game features a plumber named Mario",
+          "answer": "What is Super Mario Bros?",
+          "dailyDouble": true
+        }
+      ]
+    },
+    {
+      "name": "Technology",
+      "questions": [
+        {
+          "question": "This company created the iPhone",
+          "answer": "What is Apple?"
+        },
+        {
+          "question": "This programming language is known for its use in web development and has a coffee cup logo",
+          "answer": "What is Java?"
+        },
+        {
+          "question": "This is what 'AI' stands for",
+          "answer": "What is Artificial Intelligence?"
+        },
+        {
+          "question": "This person founded Microsoft",
+          "answer": "Who is Bill Gates?"
+        },
+        {
+          "question": "This is the name of the first computer bug, which was an actual insect",
+          "answer": "What is a moth?"
+        }
+      ]
+    }
+  ]
+}
