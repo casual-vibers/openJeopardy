@@ -2,6 +2,7 @@ import { GameState } from './core/GameState.js';
 import { WindowManager } from './core/WindowManager.js';
 import { Storage } from './core/Storage.js';
 import { ThemeManager } from './core/ThemeManager.js';
+import { AudioManager } from './core/AudioManager.js';
 
 class PresenterManager {
     constructor() {
@@ -9,6 +10,7 @@ class PresenterManager {
         this.windowManager = new WindowManager('presenter');
         this.storage = new Storage();
         this.themeManager = new ThemeManager();
+        this.audioManager = new AudioManager();
         this.currentModal = null;
         
         this.init();
