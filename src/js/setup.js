@@ -286,11 +286,17 @@ class SetupManager {
             return;
         }
         
+        // Get rule settings
+        const enableDailyDouble = document.getElementById('enable-daily-double').checked;
+        const friendlyMode = document.getElementById('friendly-mode').checked;
+        
         // Update configuration based on loaded questions
         this.gameState.updateConfig({
             categories: this.questionData.categories.length,
             questionsPerCategory: this.questionData.categories[0].questions.length,
-            theme: this.themeManager.getCurrentThemeName()
+            theme: this.themeManager.getCurrentThemeName(),
+            enableDailyDouble: enableDailyDouble,
+            friendlyMode: friendlyMode
         });
         
         // Add teams to game state

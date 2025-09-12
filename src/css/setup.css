@@ -160,6 +160,41 @@ header h1 {
     font-size: 14px;
 }
 
+.rules-config {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.rule-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+
+.rule-item input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+}
+
+.rule-item label {
+    color: var(--gold);
+    font-weight: bold;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.rule-description {
+    color: var(--light-gray);
+    font-size: 14px;
+    opacity: 0.9;
+    margin-left: auto;
+}
+
 .action-buttons {
     text-align: center;
     margin-top: 40px;

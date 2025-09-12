@@ -85,19 +85,37 @@ export class GameState {
     }
 
     initializeBoard(categories, questions) {
+        const processedQuestions = questions.map((categoryQuestions, categoryIndex) => 
+            categoryQuestions.map((q, questionIndex) => ({
+                ...q,
+                id: `q_${categoryIndex}_${questionIndex}`,
+                categoryIndex,
+                questionIndex,
+                value: q.value || this.state.config.baseScore * (questionIndex + 1),
+                used: false,
+                dailyDouble: false // Will be set below if enabled
+            }))
+        );
+        
+        // Add Daily Doubles if enabled
+        if (this.state.config.enableDailyDouble !== false) {
+            // Add 1-2 Daily Doubles randomly
+            const numDailyDoubles = Math.random() > 0.5 ? 2 : 1;
+            const flatQuestions = processedQuestions.flat();
+            
+            for (let i = 0; i < numDailyDoubles; i++) {
+                const randomIndex = Math.floor(Math.random() * flatQuestions.length);
+                const question = flatQuestions[randomIndex];
+                // Only add to higher value questions (rows 3-5)
+                if (question.questionIndex >= 2) {
+                    processedQuestions[question.categoryIndex][question.questionIndex].dailyDouble = true;
+                }
+            }
+        }
+        
         const board = {
             categories: categories,
-            questions: questions.map((categoryQuestions, categoryIndex) => 
-                categoryQuestions.map((q, questionIndex) => ({
-                    ...q,
-                    id: `q_${categoryIndex}_${questionIndex}`,
-                    categoryIndex,
-                    questionIndex,
-                    value: q.value || this.state.config.baseScore * (questionIndex + 1),
-                    used: false,
-                    dailyDouble: q.dailyDouble || false
-                }))
-            )
+            questions: processedQuestions
         };
         this.setState({ board, gameStatus: 'active' });
     }

@@ -142,8 +142,14 @@ class ControllerManager {
             });
             
             teamDiv.querySelector('.score-incorrect').addEventListener('click', (e) => {
-                const points = this.currentQuestion ? -this.currentQuestion.value : -100;
-                this.updateScore(team.id, points);
+                // In friendly mode, wrong answers don't deduct points
+                if (this.gameState.state.config.friendlyMode) {
+                    // Just show feedback without deducting
+                    this.windowManager.playSound('incorrect');
+                } else {
+                    const points = this.currentQuestion ? -this.currentQuestion.value : -100;
+                    this.updateScore(team.id, points);
+                }
             });
             
             teamList.appendChild(teamDiv);

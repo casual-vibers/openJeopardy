@@ -11,7 +11,9 @@ An open-source, portable Jeopardy game with dual-window system, customizable the
 - **JSON Questions**: Easy question management via structured JSON files
 - **Theme System**: 6 built-in themes plus support for custom JSON themes
 - **Offline-First**: No internet required - runs entirely in your browser
-- **Daily Doubles**: Built-in support for special high-value questions
+- **Daily Doubles**: Optional special high-value questions (can be toggled on/off)
+- **Friendly Mode**: Optional no-negative-scores mode for casual play
+- **Visual Feedback**: Confetti for correct answers, clear indicators for wrong answers
 
 ### Themes
 - Classic Jeopardy (traditional blue and gold)
@@ -69,9 +71,8 @@ Questions use a simple JSON structure:
       "name": "Category Name",
       "questions": [
         {
-          "question": "This is the question",
-          "answer": "What is the answer?",
-          "dailyDouble": false
+          "question": "This is the question or clue",
+          "answer": "The correct answer"
         }
       ]
     }
