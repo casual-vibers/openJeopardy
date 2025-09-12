@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Claude specific
+CLAUDE.md
+.rules/
+
+# Project planning (kept private)
+plan.md
+ideas.md
+scratch_notes.md
+
+# Environment
+.env
+.env.local
+
+# Logs
+*.log
+npm-debug.log*
+
+# Testing
+coverage/
+
+# Build outputs
+dist/
+build/
+
+# User uploads (development)
+assets/sounds/custom/
+assets/images/custom/
+data/user/
+
+# OS files
+Thumbs.db
