@@ -85,17 +85,27 @@ export class GameState {
     }
 
     initializeBoard(categories, questions) {
-        const processedQuestions = questions.map((categoryQuestions, categoryIndex) => 
-            categoryQuestions.map((q, questionIndex) => ({
+        const processedQuestions = questions.map((categoryQuestions, categoryIndex) => {
+            // Sort questions by difficulty if provided
+            const sortedQuestions = [...categoryQuestions].sort((a, b) => {
+                const diffA = a.difficulty || categoryQuestions.indexOf(a) + 1;
+                const diffB = b.difficulty || categoryQuestions.indexOf(b) + 1;
+                return diffA - diffB;
+            });
+            
+            return sortedQuestions.map((q, questionIndex) => ({
                 ...q,
                 id: `q_${categoryIndex}_${questionIndex}`,
                 categoryIndex,
                 questionIndex,
-                value: q.value || this.state.config.baseScore * (questionIndex + 1),
+                // Use difficulty if provided, otherwise use position (1-based)
+                difficulty: q.difficulty || (questionIndex + 1),
+                // Calculate value based on difficulty or position
+                value: q.value || this.state.config.baseScore * (q.difficulty || (questionIndex + 1)),
                 used: false,
                 dailyDouble: false // Will be set below if enabled
-            }))
-        );
+            }));
+        });
         
         // Add Daily Doubles if enabled
         if (this.state.config.enableDailyDouble !== false) {

@@ -6,23 +6,28 @@
       "questions": [
         {
           "question": "This is the largest continent by land area",
-          "answer": "Asia"
+          "answer": "Asia",
+          "difficulty": 1
         },
         {
           "question": "This river is the longest in the world",
-          "answer": "The Nile River"
+          "answer": "The Nile River",
+          "difficulty": 2
         },
         {
           "question": "This country has the most time zones",
-          "answer": "France"
+          "answer": "France",
+          "difficulty": 3
         },
         {
           "question": "This is the smallest country in the world",
-          "answer": "Vatican City"
+          "answer": "Vatican City",
+          "difficulty": 4
         },
         {
           "question": "This mountain range contains Mount Everest",
-          "answer": "The Himalayas"
+          "answer": "The Himalayas",
+          "difficulty": 5
         }
       ]
     },
@@ -31,23 +36,28 @@
       "questions": [
         {
           "question": "This is the chemical symbol for gold",
-          "answer": "Au"
+          "answer": "Au",
+          "difficulty": 1
         },
         {
           "question": "This planet is known as the Red Planet",
-          "answer": "Mars"
+          "answer": "Mars",
+          "difficulty": 2
         },
         {
           "question": "This is the fastest land animal",
-          "answer": "Cheetah"
+          "answer": "Cheetah",
+          "difficulty": 3
         },
         {
           "question": "This is the number of bones in an adult human body",
-          "answer": "206"
+          "answer": "206",
+          "difficulty": 4
         },
         {
           "question": "This scientist developed the theory of relativity",
           "answer": "Albert Einstein",
+          "difficulty": 5,
           "dailyDouble": true
         }
       ]
