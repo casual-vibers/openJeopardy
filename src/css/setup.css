@@ -224,3 +224,36 @@ header h1 {
         align-items: flex-start;
     }
 }
+
+/* File input styling */
+.file-input {
+    display: block !important;
+    width: 60%;
+    padding: 8px;
+    background: var(--dark-blue);
+    color: var(--white);
+    border: 2px solid var(--gold);
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.file-input:hover {
+    background: var(--primary-blue);
+}
+
+.file-input::file-selector-button {
+    background: var(--gold);
+    color: var(--dark-blue);
+    border: none;
+    padding: 5px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.file-input::file-selector-button:hover {
+    background: #FFE082;
+}

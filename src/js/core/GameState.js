@@ -100,8 +100,8 @@ export class GameState {
                 questionIndex,
                 // Use difficulty if provided, otherwise use position (1-based)
                 difficulty: q.difficulty || (questionIndex + 1),
-                // Calculate value based on difficulty or position
-                value: q.value || this.state.config.baseScore * (q.difficulty || (questionIndex + 1)),
+                // Always calculate value based on difficulty (never use q.value)
+                value: this.state.config.baseScore * (q.difficulty || (questionIndex + 1)),
                 used: false,
                 dailyDouble: false // Will be set below if enabled
             }));

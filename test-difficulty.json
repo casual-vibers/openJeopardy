@@ -1,0 +1,90 @@
+{
+  "title": "Difficulty Test Game",
+  "categories": [
+    {
+      "name": "Test Category 1",
+      "questions": [
+        {
+          "question": "This should be $200 (difficulty 1)",
+          "answer": "First",
+          "difficulty": 1
+        },
+        {
+          "question": "This should be $400 (difficulty 2)",
+          "answer": "Second",
+          "difficulty": 2
+        },
+        {
+          "question": "This should be $600 (difficulty 3)",
+          "answer": "Third",
+          "difficulty": 3
+        },
+        {
+          "question": "This should be $800 (difficulty 4)",
+          "answer": "Fourth",
+          "difficulty": 4
+        },
+        {
+          "question": "This should be $1000 (difficulty 5)",
+          "answer": "Fifth",
+          "difficulty": 5
+        }
+      ]
+    },
+    {
+      "name": "Test Category 2 (Mixed Order)",
+      "questions": [
+        {
+          "question": "Third question but difficulty 3",
+          "answer": "Three",
+          "difficulty": 3
+        },
+        {
+          "question": "First question but difficulty 1",
+          "answer": "One",
+          "difficulty": 1
+        },
+        {
+          "question": "Fifth question but difficulty 5",
+          "answer": "Five",
+          "difficulty": 5
+        },
+        {
+          "question": "Second question but difficulty 2",
+          "answer": "Two",
+          "difficulty": 2
+        },
+        {
+          "question": "Fourth question but difficulty 4",
+          "answer": "Four",
+          "difficulty": 4
+        }
+      ]
+    },
+    {
+      "name": "Test Category 3 (No difficulty)",
+      "questions": [
+        {
+          "question": "First position should be $200",
+          "answer": "Auto 1"
+        },
+        {
+          "question": "Second position should be $400",
+          "answer": "Auto 2"
+        },
+        {
+          "question": "Third position should be $600",
+          "answer": "Auto 3"
+        },
+        {
+          "question": "Fourth position should be $800",
+          "answer": "Auto 4"
+        },
+        {
+          "question": "Fifth position should be $1000",
+          "answer": "Auto 5"
+        }
+      ]
+    }
+  ]
+}

@@ -129,10 +129,19 @@ section h2 {
 }
 
 #current-answer {
-    color: var(--white);
+    display: block !important;
+    color: var(--gold);
     font-size: 20px;
     font-weight: bold;
     line-height: 1.4;
+    min-height: 40px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    padding: 10px;
+    background: rgba(255, 215, 0, 0.15);
+    border-radius: 4px;
+    margin-top: 5px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
 }
 
 .question-controls {
@@ -266,6 +275,13 @@ section h2 {
     background: var(--gold);
     color: var(--dark-blue);
     animation: pulse 1s infinite;
+}
+
+.mini-question.daily-double {
+    background: linear-gradient(135deg, var(--gold), #FFB347);
+    color: var(--dark-blue);
+    font-weight: bold;
+    animation: pulse 1.5s infinite;
 }
 
 .control-buttons {

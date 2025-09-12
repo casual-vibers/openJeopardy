@@ -73,8 +73,7 @@ Questions use a simple JSON structure:
         {
           "question": "This is the question or clue",
           "answer": "The correct answer",
-          "difficulty": 1,  // Optional: 1-5, auto-sorts and calculates value
-          "value": 200      // Optional: Override calculated value
+          "difficulty": 1  // Optional: 1-5, determines order and value
         }
       ]
     }
@@ -85,10 +84,15 @@ Questions use a simple JSON structure:
 ### Question Fields:
 - **question** (required): The clue or question text
 - **answer** (required): The correct answer
-- **difficulty** (optional): 1-5 difficulty level, determines order and default value
-- **value** (optional): Override the calculated point value
+- **difficulty** (optional): 1-5 difficulty level, determines order and point value
 
-If difficulty is not specified, questions are assumed to be in order from easiest to hardest. Values are calculated as: `base_score × difficulty_level`
+If difficulty is not specified, questions are assumed to be in order from easiest to hardest (1-5). 
+Point values are automatically calculated as: `base_score × difficulty_level`
+- Difficulty 1 = base_score × 1 (e.g., $200)
+- Difficulty 2 = base_score × 2 (e.g., $400)
+- Difficulty 3 = base_score × 3 (e.g., $600)
+- Difficulty 4 = base_score × 4 (e.g., $800)
+- Difficulty 5 = base_score × 5 (e.g., $1000)
 
 ## Custom Themes
 
