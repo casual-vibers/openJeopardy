@@ -216,6 +216,14 @@
     box-shadow: 0 10px 50px var(--shadow);
 }
 
+.modal-value {
+    color: var(--gold);
+    font-size: 72px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-shadow: 3px 3px 6px var(--shadow);
+}
+
 .question-text {
     color: var(--white);
     font-size: 48px;

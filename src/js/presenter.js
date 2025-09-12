@@ -205,9 +205,11 @@ class PresenterManager {
 
     displayQuestion(question) {
         const modal = document.getElementById('question-modal');
+        const valueText = document.getElementById('modal-value');
         const questionText = document.getElementById('question-text');
         const answerText = document.getElementById('question-answer');
         
+        valueText.textContent = `$${question.value}`;
         questionText.textContent = question.question;
         answerText.textContent = question.answer;
         answerText.style.display = 'none';
