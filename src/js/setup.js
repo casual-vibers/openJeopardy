@@ -3,6 +3,7 @@ import { Storage } from './core/Storage.js';
 import { WindowManager } from './core/WindowManager.js';
 import { ThemeManager } from './core/ThemeManager.js';
 import { SessionManager } from './core/SessionManager.js';
+import { ExportImportManager } from './core/ExportImportManager.js';
 
 class SetupManager {
     constructor() {
@@ -11,6 +12,7 @@ class SetupManager {
         this.windowManager = new WindowManager('controller');
         this.themeManager = new ThemeManager();
         this.sessionManager = new SessionManager(this.storage);
+        this.exportImportManager = new ExportImportManager(this.storage);
         this.teams = [];
         this.questionData = null;
         this.customAssets = {};
@@ -127,6 +129,19 @@ class SetupManager {
         const deleteSessionBtn = document.getElementById('delete-session-btn');
         if (deleteSessionBtn) {
             deleteSessionBtn.addEventListener('click', () => this.deleteSelectedSession());
+        }
+
+        // Export/Import functionality
+        const exportBtn = document.getElementById('export-game');
+        if (exportBtn) {
+            exportBtn.addEventListener('click', () => this.exportGame());
+        }
+
+        const importBtn = document.getElementById('import-game');
+        const importFile = document.getElementById('import-file');
+        if (importBtn && importFile) {
+            importBtn.addEventListener('click', () => importFile.click());
+            importFile.addEventListener('change', (e) => this.importGame(e.target.files[0]));
         }
     }
 
@@ -567,6 +582,137 @@ class SetupManager {
         const div = document.createElement('div');
         div.textContent = text;
         return div.innerHTML;
+    }
+
+    // Export/Import Methods
+
+    exportGame() {
+        // Get currently selected session or current game state
+        const dropdown = document.getElementById('session-dropdown');
+        let gameStateToExport = null;
+
+        if (dropdown && dropdown.value !== 'new') {
+            // Export selected session
+            gameStateToExport = this.sessionManager.loadSession(dropdown.value);
+        } else if (this.gameState.state.board && this.gameState.state.board.categories) {
+            // Export current game state if available
+            gameStateToExport = this.gameState.state;
+        }
+
+        if (!gameStateToExport) {
+            // If no game state, check if we have loaded question data
+            if (this.questionData) {
+                const teamNames = this.collectTeams();
+                const exportData = {
+                    config: this.gameState.state.config,
+                    teams: teamNames.map((name, index) => ({
+                        id: index + 1,
+                        name: name,
+                        score: 0
+                    })),
+                    board: {
+                        categories: this.questionData.categories.map(c => c.name),
+                        questions: this.questionData.categories.map(c => c.questions.map(q => ({
+                            question: q.question,
+                            answer: q.answer,
+                            value: q.value || 200,
+                            dailyDouble: q.dailyDouble || false,
+                            used: false
+                        })))
+                    },
+                    gameStatus: 'setup'
+                };
+                this.exportImportManager.exportGame(exportData);
+            } else {
+                alert('No game data to export. Please load questions or select a saved game first.');
+            }
+            return;
+        }
+
+        this.exportImportManager.exportGame(gameStateToExport);
+    }
+
+    async importGame(file) {
+        if (!file) return;
+
+        try {
+            const importedState = await this.exportImportManager.importGame(file);
+
+            // Populate the form with imported data
+            if (importedState.teams && importedState.teams.length > 0) {
+                // Clear existing teams
+                const container = document.getElementById('teams-container');
+                container.innerHTML = '';
+
+                // Add imported teams
+                importedState.teams.forEach((team, index) => {
+                    const teamDiv = document.createElement('div');
+                    teamDiv.className = 'team-input';
+                    teamDiv.innerHTML = `
+                        <input type="text" class="team-name" placeholder="Team ${index + 1} Name" data-team-id="${index + 1}" value="${this.escapeHtml(team.name)}">
+                        <button class="remove-team">Remove</button>
+                    `;
+
+                    const removeBtn = teamDiv.querySelector('.remove-team');
+                    removeBtn.addEventListener('click', () => {
+                        if (container.children.length > 1) {
+                            teamDiv.remove();
+                        }
+                    });
+
+                    container.appendChild(teamDiv);
+                });
+
+                // Show remove buttons if more than one team
+                if (container.children.length > 1) {
+                    container.querySelectorAll('.remove-team').forEach(btn => {
+                        btn.style.display = 'inline-block';
+                    });
+                }
+            }
+
+            // Convert board back to question data format
+            if (importedState.board) {
+                this.questionData = {
+                    title: importedState.config?.gameTitle || 'Imported Game',
+                    categories: importedState.board.categories.map((name, index) => ({
+                        name: name,
+                        questions: importedState.board.questions[index].map(q => ({
+                            question: q.question,
+                            answer: q.answer,
+                            value: q.value,
+                            dailyDouble: q.dailyDouble
+                        }))
+                    }))
+                };
+
+                document.getElementById('file-status').textContent = `Imported: ${file.name}`;
+                document.getElementById('file-status').style.color = 'var(--success)';
+            }
+
+            // Update config fields
+            if (importedState.config) {
+                const categories = document.getElementById('categories');
+                const questions = document.getElementById('questions');
+                const baseScore = document.getElementById('base-score');
+
+                if (categories && importedState.config.numCategories) {
+                    categories.value = importedState.config.numCategories;
+                }
+                if (questions && importedState.config.numQuestions) {
+                    questions.value = importedState.config.numQuestions;
+                }
+                if (baseScore && importedState.config.baseScore) {
+                    baseScore.value = importedState.config.baseScore;
+                }
+            }
+
+            alert('Game imported successfully! Review the settings and click "Start Game" to begin.');
+
+        } catch (error) {
+            alert('Import failed: ' + error.message);
+            console.error('Import error:', error);
+        }
     }
 }
 

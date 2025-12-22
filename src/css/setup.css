@@ -406,3 +406,52 @@ header h1 {
         justify-content: center;
     }
 }
+
+/* Export/Import Section */
+.export-import-section {
+    border: 2px solid var(--primary-blue);
+}
+
+.export-import-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.export-import-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.export-import-info {
+    flex: 1;
+}
+
+.export-import-info strong {
+    display: block;
+    color: var(--white);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.export-import-info span {
+    color: var(--light-gray);
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .export-import-item {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .export-import-item button {
+        width: 100%;
+    }
+}
