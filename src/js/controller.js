@@ -3,6 +3,7 @@ import { WindowManager } from './core/WindowManager.js';
 import { Storage } from './core/Storage.js';
 import { ThemeManager } from './core/ThemeManager.js';
 import { KeyboardManager } from './core/KeyboardManager.js';
+import { SessionManager } from './core/SessionManager.js';
 
 class ControllerManager {
     constructor() {
@@ -11,10 +12,11 @@ class ControllerManager {
         this.storage = new Storage();
         this.themeManager = new ThemeManager();
         this.keyboardManager = new KeyboardManager();
+        this.sessionManager = new SessionManager(this.storage);
         this.presenterWindow = null;
         this.currentQuestion = null;
         this.currentTeamIndex = 0;
-        
+
         this.init();
     }
 
@@ -49,6 +51,8 @@ class ControllerManager {
             if (this.presenterWindow && !this.presenterWindow.closed) {
                 this.windowManager.syncState(newState);
             }
+            // Save session for persistence
+            this.sessionManager.saveSession(newState);
         });
     }
 
@@ -312,19 +316,22 @@ class ControllerManager {
     endGame() {
         // Save game to history
         this.storage.saveGameHistory(this.gameState.state);
-        
+
+        // Update game status first
+        this.gameState.setState({ gameStatus: 'ended' });
+        this.gameState.saveToStorage();
+
+        // Save final session state
+        this.sessionManager.saveSession(this.gameState.state);
+
         // Show winner
         const winner = this.gameState.getWinner();
         if (winner) {
             alert(`Game Over! Winner: ${winner.name} with $${winner.score}!`);
         }
-        
+
         // Send to presenter
         this.windowManager.endGame();
-        
-        // Update game status
-        this.gameState.setState({ gameStatus: 'ended' });
-        this.gameState.saveToStorage();
     }
 
     resetGame() {
