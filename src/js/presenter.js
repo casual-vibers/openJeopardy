@@ -3,6 +3,7 @@ import { WindowManager } from './core/WindowManager.js';
 import { Storage } from './core/Storage.js';
 import { ThemeManager } from './core/ThemeManager.js';
 import { AudioManager } from './core/AudioManager.js';
+import { TextDirection } from './core/TextDirection.js';
 
 class PresenterManager {
     constructor() {
@@ -138,11 +139,13 @@ class PresenterManager {
         board.style.gridTemplateColumns = `repeat(${numCategories}, 1fr)`;
         board.style.gridTemplateRows = `auto repeat(${numQuestions}, 1fr)`;
         
-        // Render categories
+        // Render categories with RTL/CJK support
         categories.forEach((category, catIndex) => {
             const categoryDiv = document.createElement('div');
             categoryDiv.className = 'category-header';
             categoryDiv.textContent = category;
+            // Apply text direction based on content
+            TextDirection.applyDirection(categoryDiv, category);
             board.appendChild(categoryDiv);
         });
         
@@ -185,7 +188,7 @@ class PresenterManager {
     renderScoreboard() {
         const scoreboard = document.getElementById('scoreboard');
         scoreboard.innerHTML = '';
-        
+
         const teams = this.gameState.state.teams;
         teams.forEach(team => {
             const teamDiv = document.createElement('div');
@@ -193,12 +196,19 @@ class PresenterManager {
             if (team.id === this.gameState.state.currentTeam) {
                 teamDiv.classList.add('current-team');
             }
-            
-            teamDiv.innerHTML = `
-                <div class="team-name">${team.name}</div>
-                <div class="team-points">${team.score}</div>
-            `;
-            
+
+            const nameDiv = document.createElement('div');
+            nameDiv.className = 'team-name';
+            nameDiv.textContent = team.name;
+            TextDirection.applyDirection(nameDiv, team.name);
+
+            const pointsDiv = document.createElement('div');
+            pointsDiv.className = 'team-points';
+            pointsDiv.textContent = team.score;
+
+            teamDiv.appendChild(nameDiv);
+            teamDiv.appendChild(pointsDiv);
+
             scoreboard.appendChild(teamDiv);
         });
     }
@@ -220,12 +230,16 @@ class PresenterManager {
         const valueText = document.getElementById('modal-value');
         const questionText = document.getElementById('question-text');
         const answerText = document.getElementById('question-answer');
-        
+
         valueText.textContent = `$${question.value}`;
         questionText.textContent = question.question;
         answerText.textContent = question.answer;
         answerText.style.display = 'none';
-        
+
+        // Apply text direction for RTL/CJK support
+        TextDirection.applyDirection(questionText, question.question);
+        TextDirection.applyDirection(answerText, question.answer);
+
         modal.style.display = 'flex';
         this.currentModal = 'question';
     }

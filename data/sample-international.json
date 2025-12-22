@@ -1,0 +1,185 @@
+{
+    "title": "International Trivia",
+    "categories": [
+        {
+            "name": "العالم العربي",
+            "questions": [
+                {
+                    "question": "ما هي عاصمة المملكة العربية السعودية؟",
+                    "answer": "الرياض",
+                    "difficulty": 1
+                },
+                {
+                    "question": "ما هو أطول نهر في مصر؟",
+                    "answer": "نهر النيل",
+                    "difficulty": 2
+                },
+                {
+                    "question": "في أي عام تأسست جامعة الدول العربية؟",
+                    "answer": "1945",
+                    "difficulty": 3
+                },
+                {
+                    "question": "ما هي أكبر دولة عربية من حيث المساحة؟",
+                    "answer": "الجزائر",
+                    "difficulty": 4
+                },
+                {
+                    "question": "من هو مخترع الخوارزميات؟",
+                    "answer": "الخوارزمي",
+                    "difficulty": 5
+                }
+            ]
+        },
+        {
+            "name": "한국",
+            "questions": [
+                {
+                    "question": "대한민국의 수도는 어디입니까?",
+                    "answer": "서울",
+                    "difficulty": 1
+                },
+                {
+                    "question": "한글을 발명한 왕은 누구입니까?",
+                    "answer": "세종대왕",
+                    "difficulty": 2
+                },
+                {
+                    "question": "한국의 국화는 무엇입니까?",
+                    "answer": "무궁화",
+                    "difficulty": 3
+                },
+                {
+                    "question": "비빔밥의 주재료는 무엇입니까?",
+                    "answer": "밥, 야채, 고추장",
+                    "difficulty": 4
+                },
+                {
+                    "question": "태권도가 올림픽 정식 종목이 된 해는?",
+                    "answer": "2000년 시드니 올림픽",
+                    "difficulty": 5
+                }
+            ]
+        },
+        {
+            "name": "日本",
+            "questions": [
+                {
+                    "question": "日本の首都はどこですか？",
+                    "answer": "東京",
+                    "difficulty": 1
+                },
+                {
+                    "question": "日本で最も高い山は何ですか？",
+                    "answer": "富士山",
+                    "difficulty": 2
+                },
+                {
+                    "question": "日本の国花は何ですか？",
+                    "answer": "桜",
+                    "difficulty": 3
+                },
+                {
+                    "question": "新幹線はいつ開業しましたか？",
+                    "answer": "1964年",
+                    "difficulty": 4
+                },
+                {
+                    "question": "源氏物語の作者は誰ですか？",
+                    "answer": "紫式部",
+                    "difficulty": 5
+                }
+            ]
+        },
+        {
+            "name": "中国",
+            "questions": [
+                {
+                    "question": "中国的首都是哪里？",
+                    "answer": "北京",
+                    "difficulty": 1
+                },
+                {
+                    "question": "中国最长的河流是什么？",
+                    "answer": "长江",
+                    "difficulty": 2
+                },
+                {
+                    "question": "中国的国花是什么？",
+                    "answer": "牡丹",
+                    "difficulty": 3
+                },
+                {
+                    "question": "故宫建于哪个朝代？",
+                    "answer": "明朝",
+                    "difficulty": 4
+                },
+                {
+                    "question": "四大发明是什么？",
+                    "answer": "造纸术、指南针、火药、印刷术",
+                    "difficulty": 5
+                }
+            ]
+        },
+        {
+            "name": "עברית",
+            "questions": [
+                {
+                    "question": "מהי בירת ישראל?",
+                    "answer": "ירושלים",
+                    "difficulty": 1
+                },
+                {
+                    "question": "כמה אותיות יש באלפבית העברי?",
+                    "answer": "22",
+                    "difficulty": 2
+                },
+                {
+                    "question": "מי כתב את ההמנון הלאומי?",
+                    "answer": "נפתלי הרץ אימבר",
+                    "difficulty": 3
+                },
+                {
+                    "question": "באיזו שנה הוקמה מדינת ישראל?",
+                    "answer": "1948",
+                    "difficulty": 4
+                },
+                {
+                    "question": "מהו הים הכי נמוך בעולם?",
+                    "answer": "ים המלח",
+                    "difficulty": 5
+                }
+            ]
+        },
+        {
+            "name": "World Geography",
+            "questions": [
+                {
+                    "question": "What is the capital of France?",
+                    "answer": "Paris",
+                    "difficulty": 1
+                },
+                {
+                    "question": "What is the longest river in the world?",
+                    "answer": "The Nile",
+                    "difficulty": 2
+                },
+                {
+                    "question": "Which country has the most time zones?",
+                    "answer": "France (12 time zones)",
+                    "difficulty": 3
+                },
+                {
+                    "question": "What is the smallest country in the world?",
+                    "answer": "Vatican City",
+                    "difficulty": 4
+                },
+                {
+                    "question": "What is the driest place on Earth?",
+                    "answer": "Atacama Desert, Chile",
+                    "difficulty": 5
+                }
+            ]
+        }
+    ]
+}
