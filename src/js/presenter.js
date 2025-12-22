@@ -132,6 +132,8 @@ class PresenterManager {
             const titleElement = document.getElementById('game-title');
             if (titleElement) {
                 titleElement.textContent = this.gameState.state.config.gameTitle;
+                // Apply text direction for RTL/CJK support on title
+                TextDirection.applyDirection(titleElement, this.gameState.state.config.gameTitle);
             }
         }
         

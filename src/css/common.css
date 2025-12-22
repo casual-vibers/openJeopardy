@@ -44,6 +44,16 @@ body {
     direction: rtl;
     unicode-bidi: isolate;
     text-align: right;
+    font-family: 'Cairo', 'Heebo', 'Noto Sans Arabic', 'Noto Sans Hebrew', sans-serif;
+}
+
+/* Apply Arabic/Persian fonts to titles with RTL text */
+h1.rtl-text, h2.rtl-text, h3.rtl-text,
+.rtl-text h1, .rtl-text h2, .rtl-text h3,
+[dir="rtl"] h1, [dir="rtl"] h2, [dir="rtl"] h3 {
+    font-family: 'Cairo', 'Heebo', 'Noto Sans Arabic', 'Noto Sans Hebrew', sans-serif;
+    letter-spacing: 0; /* Arabic doesn't need letter spacing */
+    text-transform: none; /* Don't uppercase Arabic */
 }
 
 .ltr-text {
