@@ -8,10 +8,13 @@ export class AudioManager {
             winner: null,
             tick: null
         };
-        
+
+        // Track audio elements for stop functionality
+        this.audioElements = {};
+
         this.enabled = true;
         this.volume = 0.7;
-        
+
         this.initializeAudio();
     }
     
@@ -137,10 +140,12 @@ export class AudioManager {
             theme: 'assets/sounds/theme.mp3',
             winner: 'assets/sounds/winner.mp3'
         };
-        
+
         Object.entries(soundFiles).forEach(([key, path]) => {
             this.loadAudioFile(path).then(audio => {
                 if (audio) {
+                    // Store the audio element for stop functionality
+                    this.audioElements[key] = audio;
                     this.sounds[key] = () => {
                         if (this.enabled) {
                             audio.volume = this.volume;
@@ -171,7 +176,7 @@ export class AudioManager {
     
     play(soundName) {
         if (!this.enabled) return;
-        
+
         const sound = this.sounds[soundName];
         if (sound && typeof sound === 'function') {
             try {
@@ -180,6 +185,23 @@ export class AudioManager {
                 console.error(`Error playing sound ${soundName}:`, error);
             }
         }
+    }
+
+    stop(soundName) {
+        const audio = this.audioElements[soundName];
+        if (audio) {
+            audio.pause();
+            audio.currentTime = 0;
+        }
+    }
+
+    stopAll() {
+        Object.values(this.audioElements).forEach(audio => {
+            if (audio) {
+                audio.pause();
+                audio.currentTime = 0;
+            }
+        });
     }
     
     playCorrect() {

@@ -16,6 +16,8 @@ class ControllerManager {
         this.presenterWindow = null;
         this.currentQuestion = null;
         this.currentTeamIndex = 0;
+        this.isThemePlaying = false;
+        this.pendingConfirmAction = null;
 
         this.init();
     }
@@ -61,31 +63,49 @@ class ControllerManager {
         document.getElementById('open-presenter').addEventListener('click', () => {
             this.openPresenterWindow();
         });
-        
+
         // Question controls
         document.getElementById('show-answer').addEventListener('click', () => {
             this.showAnswer();
         });
-        
+
         document.getElementById('close-question').addEventListener('click', () => {
             this.closeQuestion();
         });
-        
-        // Game controls
+
+        // Game controls - Theme song with play/pause toggle
         document.getElementById('play-theme').addEventListener('click', () => {
-            this.playSound('theme');
+            this.toggleThemeSong();
         });
-        
+
+        // Danger zone with confirmation modals
         document.getElementById('reset-game').addEventListener('click', () => {
-            if (confirm('Are you sure you want to reset the game? All progress will be lost.')) {
-                this.resetGame();
-            }
+            this.showConfirmModal(
+                'Reset Game Progress',
+                'This will reset all scores to $0 and mark all questions as unanswered. Teams and configuration will be preserved. Are you sure?',
+                () => this.resetGameProgress()
+            );
         });
-        
+
         document.getElementById('end-game').addEventListener('click', () => {
-            if (confirm('Are you sure you want to end the game?')) {
-                this.endGame();
+            this.showConfirmModal(
+                'End Game',
+                'This will declare the current leader as winner and end the game session. Are you sure?',
+                () => this.endGame()
+            );
+        });
+
+        // Confirmation modal buttons
+        document.getElementById('confirm-cancel').addEventListener('click', () => {
+            this.hideConfirmModal();
+        });
+
+        document.getElementById('confirm-ok').addEventListener('click', () => {
+            if (this.pendingConfirmAction) {
+                this.pendingConfirmAction();
+                this.pendingConfirmAction = null;
             }
+            this.hideConfirmModal();
         });
     }
 
@@ -403,6 +423,76 @@ class ControllerManager {
         const currentTeam = this.gameState.state.teams[this.currentTeamIndex];
         if (currentTeam) {
             this.updateScore(currentTeam.id, points);
+        }
+    }
+
+    // Confirmation modal methods
+    showConfirmModal(title, message, onConfirm) {
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        document.getElementById('confirm-modal').style.display = 'flex';
+        this.pendingConfirmAction = onConfirm;
+    }
+
+    hideConfirmModal() {
+        document.getElementById('confirm-modal').style.display = 'none';
+        this.pendingConfirmAction = null;
+    }
+
+    // Theme song toggle
+    toggleThemeSong() {
+        const button = document.getElementById('play-theme');
+        const btnText = document.getElementById('theme-btn-text');
+
+        if (this.isThemePlaying) {
+            // Stop theme
+            this.windowManager.sendMessage('STOP_SOUND', { soundType: 'theme' });
+            btnText.textContent = 'Play Theme Music';
+            button.classList.remove('theme-playing');
+            this.isThemePlaying = false;
+        } else {
+            // Play theme
+            this.playSound('theme');
+            btnText.textContent = 'Stop Theme Music';
+            button.classList.add('theme-playing');
+            this.isThemePlaying = true;
+        }
+    }
+
+    // Reset game progress (preserves teams and config)
+    resetGameProgress() {
+        // Reset all team scores to 0
+        this.gameState.state.teams.forEach(team => {
+            team.score = 0;
+        });
+
+        // Mark all questions as unused
+        this.gameState.state.board.questions.forEach(category => {
+            category.forEach(question => {
+                question.used = false;
+            });
+        });
+
+        // Reset current question
+        this.currentQuestion = null;
+        document.getElementById('current-category').textContent = '-';
+        document.getElementById('current-value').textContent = '-';
+        document.getElementById('current-question').textContent = 'Select a question from the board';
+        document.getElementById('current-answer').textContent = '-';
+        document.getElementById('show-answer').disabled = true;
+        document.getElementById('close-question').disabled = true;
+
+        // Update game status
+        this.gameState.setState({ gameStatus: 'playing' });
+
+        // Save and sync
+        this.gameState.saveToStorage();
+        this.renderTeams();
+        this.renderBoardOverview();
+
+        // Sync with presenter
+        if (this.presenterWindow && !this.presenterWindow.closed) {
+            this.windowManager.syncState(this.gameState.state);
         }
     }
 }

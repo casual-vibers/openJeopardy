@@ -285,9 +285,135 @@ section h2 {
 }
 
 .control-buttons {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 15px;
+}
+
+.control-buttons button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.theme-icon {
+    font-size: 14px;
+}
+
+.theme-playing .theme-icon {
+    animation: pulse 1s infinite;
+}
+
+/* Danger Zone */
+.danger-zone {
+    grid-column: span 2;
+    background: rgba(244, 67, 54, 0.1);
+    border: 2px solid var(--danger);
+}
+
+.danger-zone h2 {
+    color: var(--danger);
+    border-color: var(--danger);
+}
+
+.danger-warning {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    margin-bottom: 20px;
+}
+
+.danger-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.danger-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    border: 1px solid rgba(244, 67, 54, 0.3);
+}
+
+.danger-info {
+    flex: 1;
+}
+
+.danger-info strong {
+    display: block;
+    color: var(--white);
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.danger-info span {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 13px;
+}
+
+.btn-danger-outline {
+    background: transparent;
+    color: var(--danger);
+    border: 2px solid var(--danger);
+    padding: 10px 20px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.btn-danger-outline:hover {
+    background: var(--danger);
+    color: var(--white);
+}
+
+/* Confirmation Modal */
+.confirm-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    animation: fadeIn 0.2s ease;
+}
+
+.confirm-content {
+    background: var(--dark-blue);
+    border: 3px solid var(--danger);
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+.confirm-content h3 {
+    color: var(--danger);
+    font-size: 24px;
+    margin-bottom: 15px;
+}
+
+.confirm-content p {
+    color: var(--white);
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+}
+
+.confirm-buttons {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.confirm-buttons button {
+    min-width: 120px;
 }
 
 @media (max-width: 968px) {
