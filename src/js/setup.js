@@ -360,7 +360,11 @@ class SetupManager {
         // Get rule settings
         const enableDailyDouble = document.getElementById('enable-daily-double').checked;
         const friendlyMode = document.getElementById('friendly-mode').checked;
-        
+
+        // Get feedback delay settings
+        const correctDelay = parseFloat(document.getElementById('correct-delay')?.value) || 0;
+        const incorrectDelay = parseFloat(document.getElementById('incorrect-delay')?.value) || 0;
+
         // Update configuration based on loaded questions
         this.gameState.updateConfig({
             categories: this.questionData.categories.length,
@@ -368,7 +372,9 @@ class SetupManager {
             theme: this.themeManager.getCurrentThemeName(),
             enableDailyDouble: enableDailyDouble,
             friendlyMode: friendlyMode,
-            gameTitle: this.questionData.title || 'OpenJeopardy'
+            gameTitle: this.questionData.title || 'OpenJeopardy',
+            correctFeedbackDelay: correctDelay,
+            incorrectFeedbackDelay: incorrectDelay
         });
         
         // Add teams to game state

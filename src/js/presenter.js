@@ -91,14 +91,19 @@ class PresenterManager {
             this.gameState.updateTeamScore(teamId, points);
             this.renderScoreboard();
             this.gameState.saveToStorage();
-            
-            // Show visual and audio feedback
+
+            // Get feedback delay from config (defaults to 0)
+            const config = this.gameState.state.config;
+            const correctDelay = (config.correctFeedbackDelay || 0) * 1000; // Convert to ms
+            const incorrectDelay = (config.incorrectFeedbackDelay || 0) * 1000;
+
+            // Play audio immediately, delay visual feedback for dramatic effect
             if (points > 0) {
-                this.showFeedback('correct');
                 this.audioManager.playCorrect();
+                setTimeout(() => this.showFeedback('correct'), correctDelay);
             } else {
-                this.showFeedback('incorrect');
                 this.audioManager.playIncorrect();
+                setTimeout(() => this.showFeedback('incorrect'), incorrectDelay);
             }
         });
         

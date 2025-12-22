@@ -195,6 +195,59 @@ header h1 {
     margin-left: auto;
 }
 
+/* Subsection styling */
+.subsection-title {
+    color: var(--gold);
+    font-size: 16px;
+    margin-top: 25px;
+    margin-bottom: 5px;
+    text-transform: none;
+    letter-spacing: 0;
+}
+
+.subsection-description {
+    color: var(--light-gray);
+    font-size: 13px;
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+/* Delay config */
+.delay-config {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.delay-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 15px;
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    flex: 1;
+    min-width: 250px;
+}
+
+.delay-item label {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.delay-item input[type="number"] {
+    width: 70px;
+    padding: 8px;
+    text-align: center;
+}
+
+.delay-unit {
+    color: var(--light-gray);
+    font-size: 13px;
+}
+
 .action-buttons {
     text-align: center;
     margin-top: 40px;
