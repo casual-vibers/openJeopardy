@@ -56,11 +56,45 @@
             <section class="game-controls">
                 <h2>Game Controls</h2>
                 <div class="control-buttons">
-                    <button id="play-theme" class="btn-tertiary">Play Theme Music</button>
-                    <button id="reset-game" class="btn-danger">Reset Game</button>
-                    <button id="end-game" class="btn-danger">End Game</button>
+                    <button id="play-theme" class="btn-tertiary">
+                        <span class="theme-icon">&#9654;</span>
+                        <span id="theme-btn-text">Play Theme Music</span>
+                    </button>
                 </div>
             </section>
+
+            <section class="danger-zone">
+                <h2>Danger Zone</h2>
+                <p class="danger-warning">These actions may affect your game progress</p>
+                <div class="danger-buttons">
+                    <div class="danger-action">
+                        <div class="danger-info">
+                            <strong>Reset Game Progress</strong>
+                            <span>Resets scores to $0 and marks all questions as unanswered. Teams and configuration are preserved.</span>
+                        </div>
+                        <button id="reset-game" class="btn-danger-outline">Reset Progress</button>
+                    </div>
+                    <div class="danger-action">
+                        <div class="danger-info">
+                            <strong>End Game</strong>
+                            <span>Declares the current leader as winner and ends the game session.</span>
+                        </div>
+                        <button id="end-game" class="btn-danger-outline">End Game</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Confirmation Modal -->
+            <div id="confirm-modal" class="confirm-modal" style="display: none;">
+                <div class="confirm-content">
+                    <h3 id="confirm-title">Confirm Action</h3>
+                    <p id="confirm-message">Are you sure?</p>
+                    <div class="confirm-buttons">
+                        <button id="confirm-cancel" class="btn-secondary">Cancel</button>
+                        <button id="confirm-ok" class="btn-danger">Confirm</button>
+                    </div>
+                </div>
+            </div>
         </main>
 
         <footer>

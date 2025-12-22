@@ -105,6 +105,10 @@ class PresenterManager {
         this.windowManager.on('PLAY_SOUND', ({ soundType }) => {
             this.playSound(soundType);
         });
+
+        this.windowManager.on('STOP_SOUND', ({ soundType }) => {
+            this.audioManager.stop(soundType);
+        });
         
         this.windowManager.on('SHOW_DAILY_DOUBLE', () => {
             this.showDailyDouble();
