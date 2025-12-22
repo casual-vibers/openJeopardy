@@ -2,6 +2,7 @@ import { GameState } from './core/GameState.js';
 import { Storage } from './core/Storage.js';
 import { WindowManager } from './core/WindowManager.js';
 import { ThemeManager } from './core/ThemeManager.js';
+import { SessionManager } from './core/SessionManager.js';
 
 class SetupManager {
     constructor() {
@@ -9,16 +10,19 @@ class SetupManager {
         this.storage = new Storage();
         this.windowManager = new WindowManager('controller');
         this.themeManager = new ThemeManager();
+        this.sessionManager = new SessionManager(this.storage);
         this.teams = [];
         this.questionData = null;
         this.customAssets = {};
-        
+
         this.init();
     }
 
     init() {
         this.setupEventListeners();
         this.loadSavedConfig();
+        this.renderSavedGames();        // Must render before checking resumable
+        this.checkForResumableGame();   // Auto-select active session
         this.addInitialTeam();
     }
 
@@ -96,10 +100,34 @@ class SetupManager {
             });
         }
         
+        // Theme song
+        const themeSong = document.getElementById('theme-song');
+        if (themeSong) {
+            themeSong.addEventListener('change', (e) => {
+                this.loadCustomAsset('themeSong', e.target.files[0]);
+            });
+        }
+
         // Start game
         document.getElementById('start-game').addEventListener('click', () => {
             this.startGame();
         });
+
+        // Session management
+        const sessionDropdown = document.getElementById('session-dropdown');
+        if (sessionDropdown) {
+            sessionDropdown.addEventListener('change', (e) => this.onSessionSelected(e.target.value));
+        }
+
+        const loadSessionBtn = document.getElementById('load-session-btn');
+        if (loadSessionBtn) {
+            loadSessionBtn.addEventListener('click', () => this.loadSelectedSession());
+        }
+
+        const deleteSessionBtn = document.getElementById('delete-session-btn');
+        if (deleteSessionBtn) {
+            deleteSessionBtn.addEventListener('click', () => this.deleteSelectedSession());
+        }
     }
 
     addInitialTeam() {
@@ -238,11 +266,15 @@ class SetupManager {
                     sounds: { ...this.gameState.state.config.sounds, winner: data.data }
                 });
             } else if (type === 'dailyDoubleSound') {
-                this.gameState.updateConfig({ 
+                this.gameState.updateConfig({
                     sounds: { ...this.gameState.state.config.sounds, dailyDouble: data.data }
                 });
+            } else if (type === 'themeSong') {
+                this.gameState.updateConfig({
+                    sounds: { ...this.gameState.state.config.sounds, theme: data.data }
+                });
             }
-            
+
             console.log(`Loaded ${type}: ${file.name}`);
         } catch (error) {
             console.error(`Failed to load ${type}:`, error);
@@ -336,12 +368,205 @@ class SetupManager {
         
         // Save configuration for next time
         this.storage.set('lastGameConfig', this.gameState.state.config);
-        
+
         // Save the complete game state
         this.gameState.saveToStorage();
-        
+
+        // Save session for persistence
+        this.sessionManager.saveSession(this.gameState.state);
+
         // Open controller window
         window.location.href = 'controller.html';
+    }
+
+    // Session Management Methods
+
+    checkForResumableGame() {
+        // Auto-select active session in dropdown if exists
+        const resumable = this.sessionManager.getResumableSession();
+        if (resumable && resumable.gameStatus === 'active') {
+            const dropdown = document.getElementById('session-dropdown');
+            if (dropdown) {
+                dropdown.value = resumable.sessionId;
+                this.onSessionSelected(resumable.sessionId);
+            }
+        }
+    }
+
+    renderSavedGames() {
+        const sessions = this.sessionManager.getSavedSessions();
+        const dropdown = document.getElementById('session-dropdown');
+
+        if (!dropdown) return;
+
+        // Clear existing options except "Create New Game"
+        dropdown.innerHTML = '<option value="new">+ Create New Game</option>';
+
+        // Add saved sessions to dropdown
+        sessions.forEach(session => {
+            const formatted = this.sessionManager.formatSessionForDisplay(session);
+            const option = document.createElement('option');
+            option.value = session.id;
+
+            // Format: "Title - Date Time (Status)"
+            const statusEmoji = {
+                'active': '▶',
+                'paused': '⏸',
+                'ended': '✓',
+                'setup': '○'
+            };
+            const emoji = statusEmoji[session.status] || '○';
+
+            option.textContent = `${emoji} ${formatted.title} - ${formatted.formattedDate} (${formatted.progress}%)`;
+            dropdown.appendChild(option);
+        });
+    }
+
+    onSessionSelected(sessionId) {
+        const detailsEl = document.getElementById('session-details');
+        const loadBtn = document.getElementById('load-session-btn');
+        const deleteBtn = document.getElementById('delete-session-btn');
+
+        if (sessionId === 'new') {
+            // New game selected - hide details, show "Start Game" behavior
+            if (detailsEl) detailsEl.style.display = 'none';
+            if (loadBtn) {
+                loadBtn.textContent = 'Start Setup';
+                loadBtn.style.display = 'none'; // Hide since we have "Start Game" at bottom
+            }
+            if (deleteBtn) deleteBtn.style.display = 'none';
+            this.resetFormForNewGame();
+        } else {
+            // Existing session selected - show details
+            const session = this.sessionManager.getSavedSessions().find(s => s.id === sessionId);
+            if (session) {
+                this.showSessionDetails(session);
+                if (deleteBtn) deleteBtn.style.display = 'inline-block';
+                if (loadBtn) {
+                    loadBtn.style.display = 'inline-block';
+                    // Contextual button text
+                    if (session.status === 'active') {
+                        loadBtn.textContent = 'Continue Game';
+                    } else if (session.status === 'ended') {
+                        loadBtn.textContent = 'View Results';
+                    } else {
+                        loadBtn.textContent = 'Load Game';
+                    }
+                }
+            }
+        }
+    }
+
+    showSessionDetails(session) {
+        const detailsEl = document.getElementById('session-details');
+        if (!detailsEl) return;
+
+        const formatted = this.sessionManager.formatSessionForDisplay(session);
+
+        // Build team scores HTML
+        let teamsHtml = '';
+        if (session.teams && session.teams.length > 0) {
+            teamsHtml = `
+                <div class="session-details-teams">
+                    <h4>Teams</h4>
+                    <div class="team-score-list">
+                        ${session.teams.map(t => `
+                            <span class="team-score-item">
+                                <span class="name">${this.escapeHtml(t.name)}</span>
+                                <span class="score">$${t.score.toLocaleString()}</span>
+                            </span>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        detailsEl.innerHTML = `
+            <div class="session-details-title">${this.escapeHtml(formatted.title)}</div>
+            <div class="session-details-meta">
+                <span>Status: ${formatted.statusText}</span>
+                <span>Progress: ${formatted.questionsAnswered}/${formatted.totalQuestions} questions (${formatted.progress}%)</span>
+                <span>Last played: ${formatted.formattedDate}</span>
+                <span>Categories: ${formatted.categories}</span>
+            </div>
+            ${teamsHtml}
+            <div class="progress-bar" style="margin-top: 15px;">
+                <div class="progress-bar-fill" style="width: ${formatted.progress}%"></div>
+            </div>
+        `;
+        detailsEl.style.display = 'block';
+    }
+
+    loadSelectedSession() {
+        const dropdown = document.getElementById('session-dropdown');
+        if (!dropdown) return;
+
+        const sessionId = dropdown.value;
+        if (sessionId === 'new') {
+            // Scroll down to setup form
+            document.getElementById('teams-container').scrollIntoView({ behavior: 'smooth' });
+            return;
+        }
+
+        const gameState = this.sessionManager.loadSession(sessionId);
+        if (gameState) {
+            this.gameState.state = gameState;
+            this.gameState.saveToStorage();
+            window.location.href = 'controller.html';
+        }
+    }
+
+    deleteSelectedSession() {
+        const dropdown = document.getElementById('session-dropdown');
+        if (!dropdown) return;
+
+        const sessionId = dropdown.value;
+        if (sessionId === 'new') return;
+
+        const session = this.sessionManager.getSavedSessions().find(s => s.id === sessionId);
+        if (!session) return;
+
+        const formatted = this.sessionManager.formatSessionForDisplay(session);
+        if (confirm(`Delete "${formatted.title}" (${formatted.formattedDate})?\n\nThis will permanently remove this saved game.`)) {
+            this.sessionManager.deleteSession(sessionId);
+            this.renderSavedGames();
+            // Reset to new game
+            dropdown.value = 'new';
+            this.onSessionSelected('new');
+        }
+    }
+
+    resetFormForNewGame() {
+        // Reset the form to defaults for new game
+        this.gameState = new GameState();
+        this.questionData = null;
+        this.customAssets = {};
+
+        // Clear form fields
+        const fileStatus = document.getElementById('file-status');
+        if (fileStatus) {
+            fileStatus.textContent = 'No file selected';
+            fileStatus.style.color = '';
+        }
+
+        // Reset config values to defaults
+        const categories = document.getElementById('categories');
+        const questions = document.getElementById('questions');
+        const baseScore = document.getElementById('base-score');
+        const dailyDouble = document.getElementById('enable-daily-double');
+        const friendlyMode = document.getElementById('friendly-mode');
+
+        if (categories) categories.value = 6;
+        if (questions) questions.value = 5;
+        if (baseScore) baseScore.value = 200;
+        if (dailyDouble) dailyDouble.checked = true;
+        if (friendlyMode) friendlyMode.checked = false;
+    }
+
+    escapeHtml(text) {
+        const div = document.createElement('div');
+        div.textContent = text;
+        return div.innerHTML;
     }
 }
 

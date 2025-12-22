@@ -15,6 +15,22 @@
         </header>
 
         <main>
+            <!-- Session Selector -->
+            <section class="setup-section session-section" id="session-section">
+                <h2>Game Session</h2>
+                <div class="session-selector">
+                    <select id="session-dropdown" class="session-dropdown">
+                        <option value="new">+ Create New Game</option>
+                        <!-- Saved sessions populated dynamically -->
+                    </select>
+                    <button id="load-session-btn" class="btn-primary">Load</button>
+                    <button id="delete-session-btn" class="btn-tertiary btn-danger-text" style="display: none;">Delete</button>
+                </div>
+                <div id="session-details" class="session-details" style="display: none;">
+                    <!-- Session details shown when a saved session is selected -->
+                </div>
+            </section>
+
             <section class="setup-section">
                 <h2>Teams</h2>
                 <div id="teams-container">
@@ -107,6 +123,10 @@
                     <div class="custom-item">
                         <label>Daily Double Sound:</label>
                         <input type="file" id="daily-double-sound" accept="audio/*" class="file-input">
+                    </div>
+                    <div class="custom-item">
+                        <label>Theme Song:</label>
+                        <input type="file" id="theme-song" accept="audio/*" class="file-input">
                     </div>
                 </div>
             </section>
