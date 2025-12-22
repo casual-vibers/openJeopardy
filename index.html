@@ -135,6 +135,27 @@
                 </div>
             </section>
 
+            <section class="setup-section export-import-section">
+                <h2>Export / Import</h2>
+                <div class="export-import-buttons">
+                    <div class="export-import-item">
+                        <div class="export-import-info">
+                            <strong>Export Game</strong>
+                            <span>Save your current game configuration and progress as a JSON file</span>
+                        </div>
+                        <button id="export-game" class="btn-secondary">Export Game</button>
+                    </div>
+                    <div class="export-import-item">
+                        <div class="export-import-info">
+                            <strong>Import Game</strong>
+                            <span>Load a previously exported game configuration</span>
+                        </div>
+                        <input type="file" id="import-file" accept=".json" style="display: none;">
+                        <button id="import-game" class="btn-secondary">Import Game</button>
+                    </div>
+                </div>
+            </section>
+
             <div class="action-buttons">
                 <button id="start-game" class="btn-primary">Start Game</button>
             </div>
