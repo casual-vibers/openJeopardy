@@ -300,17 +300,9 @@ class PresenterManager {
             // Add class to indicate background is present
             document.body.classList.add('has-background');
         }
-        
-        // Load custom sounds
-        const sounds = this.gameState.state.config.sounds;
-        Object.keys(sounds).forEach(soundType => {
-            if (sounds[soundType]) {
-                const audioElement = document.getElementById(`sound-${soundType.replace(/([A-Z])/g, '-$1').toLowerCase()}`);
-                if (audioElement) {
-                    audioElement.src = sounds[soundType];
-                }
-            }
-        });
+
+        // Load custom sounds from config (uploaded by user)
+        this.audioManager.loadSoundsFromConfig(this.gameState.state.config);
     }
 
     endGame() {

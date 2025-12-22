@@ -275,6 +275,57 @@ export class AudioManager {
             });
         });
     }
+
+    /**
+     * Load custom sounds from game config (uploaded by user as data URLs)
+     * This overrides any default or file-based sounds
+     */
+    loadSoundsFromConfig(config) {
+        if (!config || !config.sounds) return;
+
+        const soundMapping = {
+            correct: 'correct',
+            incorrect: 'incorrect',
+            dailyDouble: 'dailyDouble',
+            theme: 'theme',
+            winner: 'winner'
+        };
+
+        Object.entries(soundMapping).forEach(([configKey, soundKey]) => {
+            const dataUrl = config.sounds[configKey];
+            if (dataUrl && dataUrl.startsWith('data:')) {
+                this.loadSoundFromDataUrl(soundKey, dataUrl);
+            }
+        });
+    }
+
+    /**
+     * Load a sound from a base64 data URL
+     */
+    loadSoundFromDataUrl(soundKey, dataUrl) {
+        try {
+            const audio = new Audio(dataUrl);
+            audio.volume = this.volume;
+
+            // Store the audio element for stop functionality
+            this.audioElements[soundKey] = audio;
+
+            // Override the sound function
+            this.sounds[soundKey] = () => {
+                if (this.enabled) {
+                    audio.volume = this.volume;
+                    audio.currentTime = 0;
+                    audio.play().catch((err) => {
+                        console.warn(`Failed to play ${soundKey}:`, err.message);
+                    });
+                }
+            };
+
+            console.log(`Loaded custom sound: ${soundKey}`);
+        } catch (error) {
+            console.error(`Failed to load custom sound ${soundKey}:`, error);
+        }
+    }
     
     async loadAudioFile(path) {
         try {
