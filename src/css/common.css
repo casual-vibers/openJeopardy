@@ -22,11 +22,50 @@
 }
 
 body {
-    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-family: 'Helvetica Neue', Arial, 'Noto Sans', 'Noto Sans CJK SC', 'Noto Sans CJK TC', 'Noto Sans CJK JP', 'Noto Sans CJK KR', 'Noto Sans Arabic', 'Noto Sans Hebrew', sans-serif;
     background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
     color: var(--white);
     min-height: 100vh;
     overflow-x: hidden;
+}
+
+/* RTL Support */
+[dir="rtl"] {
+    text-align: right;
+}
+
+[dir="rtl"] .team-input,
+[dir="rtl"] .config-item,
+[dir="rtl"] .custom-item {
+    flex-direction: row-reverse;
+}
+
+.rtl-text {
+    direction: rtl;
+    unicode-bidi: isolate;
+    text-align: right;
+}
+
+.ltr-text {
+    direction: ltr;
+    unicode-bidi: isolate;
+    text-align: left;
+}
+
+/* Auto-detect text direction */
+.auto-dir {
+    unicode-bidi: plaintext;
+}
+
+/* CJK text support - larger line height for better readability */
+.cjk-text {
+    line-height: 1.6;
+    word-break: keep-all;
+}
+
+/* Mixed content - isolate different scripts */
+.mixed-text {
+    unicode-bidi: isolate;
 }
 
 h1, h2, h3 {

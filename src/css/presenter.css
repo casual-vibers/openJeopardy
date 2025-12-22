@@ -466,23 +466,72 @@
         gap: 4px;
         padding: 10px;
     }
-    
+
     .question-tile {
         font-size: 20px;
         min-height: 60px;
     }
-    
+
     .category-header {
         font-size: 14px;
         min-height: 50px;
         padding: 10px;
     }
-    
+
     .question-text {
         font-size: 32px;
     }
-    
+
     .question-answer {
         font-size: 40px;
     }
+}
+
+/* RTL and CJK Support */
+.question-text.rtl-text,
+.question-answer.rtl-text,
+.category-header.rtl-text,
+.team-name.rtl-text {
+    direction: rtl;
+    text-align: right;
+}
+
+.question-text.cjk-text,
+.question-answer.cjk-text,
+.category-header.cjk-text,
+.team-name.cjk-text {
+    line-height: 1.6;
+    word-break: keep-all;
+    font-family: 'Noto Sans SC', 'Noto Sans JP', 'Noto Sans KR', 'Microsoft YaHei', 'SimHei', 'Malgun Gothic', sans-serif;
+}
+
+/* Arabic/Persian font support */
+.question-text.rtl-text,
+.question-answer.rtl-text,
+.category-header.rtl-text,
+.team-name.rtl-text {
+    font-family: 'Cairo', 'Heebo', 'Noto Sans Arabic', sans-serif;
+}
+
+/* Center text in modals regardless of direction */
+.question-content .question-text,
+.question-content .question-answer {
+    text-align: center;
+}
+
+.question-content .question-text.rtl-text,
+.question-content .question-answer.rtl-text {
+    text-align: center;
+    direction: rtl;
+}
+
+/* Category headers should always be centered */
+.category-header.rtl-text {
+    text-align: center;
+    direction: rtl;
+}
+
+/* Team names in scoreboard */
+.team-score .team-name.rtl-text {
+    text-align: center;
 }
