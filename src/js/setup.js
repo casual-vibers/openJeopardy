@@ -15,12 +15,12 @@ class SetupManager {
         this.exportImportManager = new ExportImportManager(this.storage);
         this.teams = [];
         this.questionData = null;
-        this.customAssets = {};
 
         this.init();
     }
 
-    init() {
+    async init() {
+        await this.themeManager.init();
         this.setupEventListeners();
         this.loadSavedConfig();
         this.renderSavedGames();        // Must render before checking resumable
@@ -55,8 +55,7 @@ class SetupManager {
         });
         
         // Theme selector
-        document.getElementById('theme-selector').addEventListener('change', async (e) => {
-            await this.themeManager.init();
+        document.getElementById('theme-selector').addEventListener('change', (e) => {
             this.themeManager.applyTheme(e.target.value);
         });
         
@@ -260,40 +259,47 @@ class SetupManager {
 
     async loadCustomAsset(type, file) {
         if (!file) return;
-        
+
+        const soundKeyMap = {
+            correctSound: 'correct',
+            incorrectSound: 'incorrect',
+            winnerSound: 'winner',
+            dailyDoubleSound: 'dailyDouble',
+            themeSong: 'theme'
+        };
+
         try {
-            const data = await this.storage.saveCustomAsset(type, file);
-            this.customAssets[type] = data;
-            
-            // Update game state config
+            const dataUrl = await this.readFileAsDataUrl(file);
+
             if (type === 'background') {
-                this.gameState.updateConfig({ background: data.data });
-            } else if (type === 'correctSound') {
-                this.gameState.updateConfig({ 
-                    sounds: { ...this.gameState.state.config.sounds, correct: data.data }
-                });
-            } else if (type === 'incorrectSound') {
-                this.gameState.updateConfig({ 
-                    sounds: { ...this.gameState.state.config.sounds, incorrect: data.data }
-                });
-            } else if (type === 'winnerSound') {
-                this.gameState.updateConfig({ 
-                    sounds: { ...this.gameState.state.config.sounds, winner: data.data }
-                });
-            } else if (type === 'dailyDoubleSound') {
+                this.gameState.updateConfig({ background: dataUrl });
+            } else if (soundKeyMap[type]) {
                 this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, dailyDouble: data.data }
-                });
-            } else if (type === 'themeSong') {
-                this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, theme: data.data }
+                    sounds: { ...this.gameState.state.config.sounds, [soundKeyMap[type]]: dataUrl }
                 });
             }
 
             console.log(`Loaded ${type}: ${file.name}`);
         } catch (error) {
             console.error(`Failed to load ${type}:`, error);
+            const isQuotaError = error.name === 'QuotaExceededError' ||
+                (error.message && error.message.includes('quota'));
+            if (isQuotaError) {
+                alert(`File too large to store. Please use a smaller file (under 2MB recommended).`);
+            } else {
+                alert(`Failed to load ${type}: ${error.message || 'Unknown error'}`);
+            }
         }
+    }
+
+    readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = reject;
+            reader.onabort = () => reject(new Error('File read was aborted'));
+            reader.readAsDataURL(file);
+        });
     }
 
     loadSavedConfig() {
@@ -561,7 +567,6 @@ class SetupManager {
         // Reset the form to defaults for new game
         this.gameState = new GameState();
         this.questionData = null;
-        this.customAssets = {};
 
         // Clear form fields
         const fileStatus = document.getElementById('file-status');
