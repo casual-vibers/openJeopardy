@@ -112,8 +112,8 @@ export class ThemeManager {
 
     applyBackgroundGradient(colors) {
         // Only apply to body - .game-container's background is reserved for custom
-        // background images set via loadCustomAssets(). The body gradient shows
-        // through the container when no custom background is set.
+        // images set via PresenterManager.loadCustomAssets() in presenter.js.
+        // The body gradient is visible behind the container (no background-color set).
         const gradient = `linear-gradient(135deg, ${colors.backgroundGradientStart} 0%, ${colors.backgroundGradientEnd} 100%)`;
         document.body.style.background = gradient;
     }

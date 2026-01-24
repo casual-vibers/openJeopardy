@@ -289,15 +289,14 @@ class PresenterManager {
     }
 
     loadCustomAssets() {
-        // Load background image
+        // Load background image (validate it's a data URL to prevent CSS injection)
         const background = this.gameState.state.config.background;
-        if (background) {
+        if (background && background.startsWith('data:image/')) {
             const container = document.querySelector('.game-container');
             container.style.backgroundImage = `url('${background}')`;
             container.style.backgroundSize = 'cover';
             container.style.backgroundPosition = 'center';
             container.style.backgroundRepeat = 'no-repeat';
-            // Add class to indicate background is present
             document.body.classList.add('has-background');
         }
 

@@ -19,7 +19,8 @@ class SetupManager {
         this.init();
     }
 
-    init() {
+    async init() {
+        await this.themeManager.init();
         this.setupEventListeners();
         this.loadSavedConfig();
         this.renderSavedGames();        // Must render before checking resumable
@@ -54,8 +55,7 @@ class SetupManager {
         });
         
         // Theme selector
-        document.getElementById('theme-selector').addEventListener('change', async (e) => {
-            await this.themeManager.init();
+        document.getElementById('theme-selector').addEventListener('change', (e) => {
             this.themeManager.applyTheme(e.target.value);
         });
         
@@ -260,39 +260,35 @@ class SetupManager {
     async loadCustomAsset(type, file) {
         if (!file) return;
 
+        const soundKeyMap = {
+            correctSound: 'correct',
+            incorrectSound: 'incorrect',
+            winnerSound: 'winner',
+            dailyDoubleSound: 'dailyDouble',
+            themeSong: 'theme'
+        };
+
         try {
-            // Read file as data URL directly (no separate localStorage entry
-            // to avoid exceeding quota with redundant copies)
             const dataUrl = await this.readFileAsDataUrl(file);
 
-            // Update game state config
             if (type === 'background') {
                 this.gameState.updateConfig({ background: dataUrl });
-            } else if (type === 'correctSound') {
+            } else if (soundKeyMap[type]) {
                 this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, correct: dataUrl }
-                });
-            } else if (type === 'incorrectSound') {
-                this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, incorrect: dataUrl }
-                });
-            } else if (type === 'winnerSound') {
-                this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, winner: dataUrl }
-                });
-            } else if (type === 'dailyDoubleSound') {
-                this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, dailyDouble: dataUrl }
-                });
-            } else if (type === 'themeSong') {
-                this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, theme: dataUrl }
+                    sounds: { ...this.gameState.state.config.sounds, [soundKeyMap[type]]: dataUrl }
                 });
             }
 
             console.log(`Loaded ${type}: ${file.name}`);
         } catch (error) {
             console.error(`Failed to load ${type}:`, error);
+            const isQuotaError = error.name === 'QuotaExceededError' ||
+                (error.message && error.message.includes('quota'));
+            if (isQuotaError) {
+                alert(`File too large to store. Please use a smaller file (under 2MB recommended).`);
+            } else {
+                alert(`Failed to load ${type}: ${error.message || 'Unknown error'}`);
+            }
         }
     }
 
@@ -301,6 +297,7 @@ class SetupManager {
             const reader = new FileReader();
             reader.onload = (e) => resolve(e.target.result);
             reader.onerror = reject;
+            reader.onabort = () => reject(new Error('File read was aborted'));
             reader.readAsDataURL(file);
         });
     }
