@@ -15,7 +15,6 @@ class SetupManager {
         this.exportImportManager = new ExportImportManager(this.storage);
         this.teams = [];
         this.questionData = null;
-        this.customAssets = {};
 
         this.init();
     }
@@ -260,33 +259,34 @@ class SetupManager {
 
     async loadCustomAsset(type, file) {
         if (!file) return;
-        
+
         try {
-            const data = await this.storage.saveCustomAsset(type, file);
-            this.customAssets[type] = data;
-            
+            // Read file as data URL directly (no separate localStorage entry
+            // to avoid exceeding quota with redundant copies)
+            const dataUrl = await this.readFileAsDataUrl(file);
+
             // Update game state config
             if (type === 'background') {
-                this.gameState.updateConfig({ background: data.data });
+                this.gameState.updateConfig({ background: dataUrl });
             } else if (type === 'correctSound') {
-                this.gameState.updateConfig({ 
-                    sounds: { ...this.gameState.state.config.sounds, correct: data.data }
+                this.gameState.updateConfig({
+                    sounds: { ...this.gameState.state.config.sounds, correct: dataUrl }
                 });
             } else if (type === 'incorrectSound') {
-                this.gameState.updateConfig({ 
-                    sounds: { ...this.gameState.state.config.sounds, incorrect: data.data }
+                this.gameState.updateConfig({
+                    sounds: { ...this.gameState.state.config.sounds, incorrect: dataUrl }
                 });
             } else if (type === 'winnerSound') {
-                this.gameState.updateConfig({ 
-                    sounds: { ...this.gameState.state.config.sounds, winner: data.data }
+                this.gameState.updateConfig({
+                    sounds: { ...this.gameState.state.config.sounds, winner: dataUrl }
                 });
             } else if (type === 'dailyDoubleSound') {
                 this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, dailyDouble: data.data }
+                    sounds: { ...this.gameState.state.config.sounds, dailyDouble: dataUrl }
                 });
             } else if (type === 'themeSong') {
                 this.gameState.updateConfig({
-                    sounds: { ...this.gameState.state.config.sounds, theme: data.data }
+                    sounds: { ...this.gameState.state.config.sounds, theme: dataUrl }
                 });
             }
 
@@ -294,6 +294,15 @@ class SetupManager {
         } catch (error) {
             console.error(`Failed to load ${type}:`, error);
         }
+    }
+
+    readFileAsDataUrl(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = (e) => resolve(e.target.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
     }
 
     loadSavedConfig() {
@@ -561,7 +570,6 @@ class SetupManager {
         // Reset the form to defaults for new game
         this.gameState = new GameState();
         this.questionData = null;
-        this.customAssets = {};
 
         // Clear form fields
         const fileStatus = document.getElementById('file-status');

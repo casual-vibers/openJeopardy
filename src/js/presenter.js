@@ -293,7 +293,7 @@ class PresenterManager {
         const background = this.gameState.state.config.background;
         if (background) {
             const container = document.querySelector('.game-container');
-            container.style.backgroundImage = `url(${background})`;
+            container.style.backgroundImage = `url('${background}')`;
             container.style.backgroundSize = 'cover';
             container.style.backgroundPosition = 'center';
             container.style.backgroundRepeat = 'no-repeat';

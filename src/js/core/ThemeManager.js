@@ -3,7 +3,6 @@ export class ThemeManager {
         this.currentTheme = 'classic';
         this.themes = {};
         this.customThemes = {};
-        this.init();
     }
 
     async init() {
@@ -112,14 +111,11 @@ export class ThemeManager {
     }
 
     applyBackgroundGradient(colors) {
-        const containers = document.querySelectorAll('.game-container, body');
-        containers.forEach(container => {
-            if (container) {
-                // Update the gradient background
-                const gradient = `linear-gradient(135deg, ${colors.backgroundGradientStart} 0%, ${colors.backgroundGradientEnd} 100%)`;
-                container.style.background = gradient;
-            }
-        });
+        // Only apply to body - .game-container's background is reserved for custom
+        // background images set via loadCustomAssets(). The body gradient shows
+        // through the container when no custom background is set.
+        const gradient = `linear-gradient(135deg, ${colors.backgroundGradientStart} 0%, ${colors.backgroundGradientEnd} 100%)`;
+        document.body.style.background = gradient;
     }
 
     camelToKebab(str) {
