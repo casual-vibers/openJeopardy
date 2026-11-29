@@ -54,12 +54,10 @@ h1.rtl-text, h2.rtl-text, h3.rtl-text,
     font-family: 'Cairo', 'Heebo', 'Noto Sans Arabic', 'Noto Sans Hebrew', sans-serif;
     letter-spacing: 0; /* Arabic doesn't need letter spacing */
     text-transform: none; /* Don't uppercase Arabic */
-    text-align: center; /* Center titles even for RTL text */
 }
 
-/* Game title specifically should be centered for all languages */
-#game-title.rtl-text,
-.game-title.rtl-text {
+/* The game title stays centered for all languages; other RTL headings keep right alignment */
+h1.game-title.rtl-text {
     text-align: center;
 }
 
