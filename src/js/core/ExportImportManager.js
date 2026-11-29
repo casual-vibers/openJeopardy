@@ -190,7 +190,10 @@ export class ExportImportManager {
                 config: data.config,
                 teams: data.teams,
                 board: data.board,
-                gameStatus: data.gameStatus || 'setup'
+                gameStatus: data.gameStatus || 'setup',
+                sessionId: data.sessionId || null,
+                currentTeam: data.currentTeam ?? null,
+                currentQuestion: data.currentQuestion ?? null
             }
         };
     }
@@ -233,8 +236,8 @@ export class ExportImportManager {
     getDefaultConfig() {
         return {
             gameTitle: 'OpenJeopardy Game',
-            numCategories: 6,
-            numQuestions: 5,
+            categories: 6,
+            questionsPerCategory: 5,
             baseScore: 200,
             enableDailyDouble: true,
             friendlyMode: false,

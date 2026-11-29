@@ -673,7 +673,8 @@ class SetupManager {
                         board: importedState.board,
                         gameStatus: importedState.gameStatus || 'active',
                         currentTeam: importedState.currentTeam || null,
-                        currentQuestion: importedState.currentQuestion || null
+                        currentQuestion: importedState.currentQuestion || null,
+                        sessionId: importedState.sessionId || this.gameState.generateSessionId()
                     };
                     this.gameState.saveToStorage();
 
