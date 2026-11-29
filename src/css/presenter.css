@@ -22,6 +22,14 @@
     text-shadow: 3px 3px 6px var(--shadow);
     letter-spacing: 4px;
     animation: fadeIn 1s ease-in;
+    text-align: center;
+    width: 100%;
+}
+
+/* RTL game titles should still be centered */
+.game-title.rtl-text {
+    letter-spacing: 0;
+    text-transform: none;
 }
 
 .game-board {
