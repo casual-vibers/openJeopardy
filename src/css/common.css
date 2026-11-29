@@ -56,6 +56,11 @@ h1.rtl-text, h2.rtl-text, h3.rtl-text,
     text-transform: none; /* Don't uppercase Arabic */
 }
 
+/* The game title stays centered for all languages; other RTL headings keep right alignment */
+h1.game-title.rtl-text {
+    text-align: center;
+}
+
 .ltr-text {
     direction: ltr;
     unicode-bidi: isolate;
