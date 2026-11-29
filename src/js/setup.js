@@ -605,8 +605,10 @@ class SetupManager {
         if (dropdown && dropdown.value !== 'new') {
             // Export selected session
             gameStateToExport = this.sessionManager.loadSession(dropdown.value);
-        } else if (this.gameState.state.board && this.gameState.state.board.categories) {
-            // Export current game state if available
+        } else if (this.gameState.state.board &&
+                   this.gameState.state.board.categories &&
+                   this.gameState.state.board.categories.length > 0) {
+            // Export current game state if available (and has actual data)
             gameStateToExport = this.gameState.state;
         }
 
@@ -649,7 +651,43 @@ class SetupManager {
         try {
             const importedState = await this.exportImportManager.importGame(file);
 
-            // Populate the form with imported data
+            // Check if this is an active or paused game that should be continued
+            const isActiveGame = importedState.gameStatus === 'active' || importedState.gameStatus === 'paused';
+            const hasProgress = importedState.board?.questions?.some(
+                cat => cat?.some(q => q?.used === true)
+            );
+
+            if (isActiveGame || hasProgress) {
+                // This is a game in progress - ask user what to do
+                const continueGame = confirm(
+                    'This appears to be a game in progress.\n\n' +
+                    'Click "OK" to continue where you left off.\n' +
+                    'Click "Cancel" to start fresh with these questions.'
+                );
+
+                if (continueGame) {
+                    // Directly load the full game state and go to controller
+                    this.gameState.state = {
+                        config: importedState.config,
+                        teams: importedState.teams || [],
+                        board: importedState.board,
+                        gameStatus: importedState.gameStatus || 'active',
+                        currentTeam: importedState.currentTeam || null,
+                        currentQuestion: importedState.currentQuestion || null
+                    };
+                    this.gameState.saveToStorage();
+
+                    // Also save as a session for persistence
+                    this.sessionManager.saveSession(this.gameState.state);
+
+                    // Go directly to controller
+                    window.location.href = 'controller.html';
+                    return;
+                }
+                // If user clicked Cancel, fall through to populate form for fresh start
+            }
+
+            // Populate the form with imported data for a fresh start
             if (importedState.teams && importedState.teams.length > 0) {
                 // Clear existing teams
                 const container = document.getElementById('teams-container');
@@ -682,7 +720,7 @@ class SetupManager {
                 }
             }
 
-            // Convert board back to question data format
+            // Convert board back to question data format (reset used status for fresh start)
             if (importedState.board) {
                 this.questionData = {
                     title: importedState.config?.gameTitle || 'Imported Game',
@@ -706,15 +744,39 @@ class SetupManager {
                 const categories = document.getElementById('categories');
                 const questions = document.getElementById('questions');
                 const baseScore = document.getElementById('base-score');
+                const dailyDouble = document.getElementById('enable-daily-double');
+                const friendlyMode = document.getElementById('friendly-mode');
+                const correctDelay = document.getElementById('correct-delay');
+                const incorrectDelay = document.getElementById('incorrect-delay');
 
-                if (categories && importedState.config.numCategories) {
-                    categories.value = importedState.config.numCategories;
+                if (categories && importedState.config.categories) {
+                    categories.value = importedState.config.categories;
                 }
-                if (questions && importedState.config.numQuestions) {
-                    questions.value = importedState.config.numQuestions;
+                if (questions && importedState.config.questionsPerCategory) {
+                    questions.value = importedState.config.questionsPerCategory;
                 }
                 if (baseScore && importedState.config.baseScore) {
                     baseScore.value = importedState.config.baseScore;
+                }
+                if (dailyDouble && importedState.config.enableDailyDouble !== undefined) {
+                    dailyDouble.checked = importedState.config.enableDailyDouble;
+                }
+                if (friendlyMode && importedState.config.friendlyMode !== undefined) {
+                    friendlyMode.checked = importedState.config.friendlyMode;
+                }
+                if (correctDelay && importedState.config.correctFeedbackDelay !== undefined) {
+                    correctDelay.value = importedState.config.correctFeedbackDelay;
+                }
+                if (incorrectDelay && importedState.config.incorrectFeedbackDelay !== undefined) {
+                    incorrectDelay.value = importedState.config.incorrectFeedbackDelay;
+                }
+
+                // Restore custom assets to game state config
+                if (importedState.config.background) {
+                    this.gameState.updateConfig({ background: importedState.config.background });
+                }
+                if (importedState.config.sounds) {
+                    this.gameState.updateConfig({ sounds: importedState.config.sounds });
                 }
             }
 
